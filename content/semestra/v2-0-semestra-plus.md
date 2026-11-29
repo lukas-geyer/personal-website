@@ -1,13 +1,13 @@
 ---
 version: 2.0
 title: Guided Setup, Week View, Semestra Plus and the Link with Paradeiser
-date: 2026-11-26
+date: 2026-11-29
 platform: iPhone · iPad · iOS 26 or later
-status: In development
+status: On the App Store
 highlights: The biggest update since launch: guided setup, new tabs, week view, registration deadlines, widgets, Semestra Plus and the link with Paradeiser
 ---
 
-Version 2.0 collects everything built since the first release. It is finished in code and not on the App Store yet; this entry is updated when it ships.
+Version 2.0 collects everything built since the first release, including a guided setup, a week view, Semestra Plus and the link with Paradeiser.
 
 ### New for Everyone
 
@@ -41,3 +41,4 @@ Version 2.0 collects everything built since the first release. It is finished in
 ### Improved
 
 - Timetables are read more reliably, the daily study limit always holds, and the plan is right when the clocks change.
+- Editors use Apple's round close and confirm buttons and ask before discarding unsaved changes.

@@ -571,6 +571,7 @@ def app_page(site: dict, key: str, updates: list[dict]) -> str:
 
 def about_page(site: dict) -> str:
     sem = site["semestra"]
+    par = site["paradeiser"]
     site_email = html.escape(site["email"])
     support_email = html.escape(sem.get("support_email", "").strip())
     github = next(
@@ -580,6 +581,11 @@ def about_page(site: dict) -> str:
     support_item = (
         f'<div><dt>Semestra support</dt><dd><a href="mailto:{support_email}">{support_email}</a></dd></div>'
         if support_email
+        else ""
+    )
+    paradeiser_store_item = (
+        f'<li><a class="more more--out" {link_attrs(par["app_store_url"])}>Paradeiser on the App Store</a></li>'
+        if par.get("app_store_url")
         else ""
     )
     github_item = f'<li><a class="more more--out" {link_attrs(github)}>GitHub</a></li>' if github else ""
@@ -618,6 +624,7 @@ def about_page(site: dict) -> str:
         </dl>
         <ul class="link-list">
           <li><a class="more more--out" {link_attrs(sem['app_store_url'])}>Semestra on the App Store</a></li>
+          {paradeiser_store_item}
           {github_item}
           <li><a class="more" href="/rss.xml">RSS Feed</a></li>
           <li><a class="more" href="/imprint/">Imprint</a></li>

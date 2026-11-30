@@ -4,7 +4,7 @@
   "kicker": "Apps for Studying",
   "tagline": "Semestra, Paradeiser and Muninn: calm, private apps for studying, built by Lukas Geyer.",
   "headline": "Calm, private apps that help you study.",
-  "intro": "Semestra plans your study time around your lectures, Paradeiser keeps you focused in intervals, and Muninn will help you remember. No accounts, no ads, no tracking.",
+  "intro": "Semestra plans your study time around your lectures, Paradeiser keeps you focused in intervals, and Muninn will help you remember. No accounts, no ads, no tracking. European software, made in Graz, Austria.",
   "email": "lukas.geyer03@icloud.com",
   "links": [
     {
@@ -23,8 +23,8 @@
     "app_store_url": "https://apps.apple.com/app/id6823776092",
     "support_email": "hallo@semestra.at",
     "platforms": "iPhone · iPad",
-    "pricing": "Free · Semestra Plus arrives with version 2.0",
-    "status": "On the App Store · v1.0",
+    "pricing": "Free · Optional Semestra Plus",
+    "status": "On the App Store · v2.0",
     "accent": {
       "light": "#007F82",
       "dark": "#4BC2C6"
@@ -64,8 +64,8 @@
         "text": "Your appointments stay free, and study blocks can go into a calendar of their own."
       },
       {
-        "title": "Coming with 2.0",
-        "text": "A guided setup, a week view, registration deadlines, widgets, Semestra Plus and the link with Paradeiser. See the changelog below.",
+        "title": "Week view, widgets and Plus",
+        "text": "A guided setup, a week view, registration deadlines, Home Screen widgets, Semestra Plus and the link with Paradeiser. See the changelog below.",
         "shots": [
           {
             "file": "semestra-02-week.jpg",
@@ -82,7 +82,8 @@
   "paradeiser": {
     "name": "Paradeiser",
     "subtitle": "Interval Focus Timer for iPhone & iPad",
-    "status": "In Development · v1.0",
+    "status": "On the App Store · v1.0",
+    "app_store_url": "https://apps.apple.com/app/id6838375504",
     "summary": "Paradeiser is a calm interval timer for focused study and work: set your focus blocks and breaks, follow along on the Lock Screen, and grow a tomato for every round you finish.",
     "support_email": "lukas.geyer03@icloud.com",
     "platforms": "iPhone · iPad",

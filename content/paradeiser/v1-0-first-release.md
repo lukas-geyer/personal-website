@@ -1,13 +1,13 @@
 ---
 version: 1.0
 title: Interval Timer, Tomatoes and the Link with Semestra
-date: 2026-11-26
+date: 2026-11-29
 platform: iPhone · iPad · iOS 26 or later
-status: In development
+status: On the App Store
 highlights: A calm interval timer with Live Activities, tomatoes to harvest, statistics and the link with Semestra
 ---
 
-Paradeiser 1.0 is the first version. Development started on 21 November 2026; it is finished in code and not on the App Store yet. This entry is updated when it ships.
+Paradeiser 1.0 is the first public release: a calm interval timer for iPhone and iPad with Live Activities, tomatoes to harvest, statistics and the link with Semestra.
 
 ### The Timer
 

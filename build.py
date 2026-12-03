@@ -921,7 +921,7 @@ def huginn_privacy(email: str) -> str:
         updated="3 December 2026",
         de=f"""
           <div class="legal-summary">
-            <p><strong>Kurz gesagt:</strong> Huginn braucht kein Konto, enthält keine Werbung, keine Analyse- oder Tracking-Tools und betreibt derzeit keine eigenen Server. Deine PDFs, Markierungen, Notizen, deine Handschrift und dein Leseverlauf bleiben auf deinem Gerät. Ich als Entwickler habe keinen Zugriff darauf.</p>
+            <p><strong>Kurz gesagt:</strong> Huginn braucht kein Konto, enthält keine Werbung, keine Analyse- oder Tracking-Tools und betreibt keine eigenen Server. Deine PDFs, Markierungen, Notizen, deine Handschrift und dein Leseverlauf liegen auf deinem Gerät und, wenn du die Synchronisierung eingeschaltet lässt, in deiner eigenen iCloud. Ich als Entwickler habe keinen Zugriff darauf.</p>
           </div>
 
           <h2>1. Verantwortlicher</h2>
@@ -933,7 +933,7 @@ def huginn_privacy(email: str) -> str:
           </address>
 
           <h2>2. Daten auf deinem Gerät</h2>
-          <p>Alles, was du in Huginn anlegst, importierst und beim Lesen aufzeichnest – Projekte, deine PDFs, Markierungen, Notizen, Lesezeichen, deine Handschrift auf den Seiten, dein Leseverlauf mit gelesenen Seiten und Lesezeiten sowie deine Einstellungen – wird lokal auf deinem Gerät gespeichert und verarbeitet. Diese Daten werden nicht an mich oder an Dritte übertragen. Wenn du die App löschst, werden auch diese Daten gelöscht.</p>
+          <p>Alles, was du in Huginn anlegst, importierst und beim Lesen aufzeichnest – Projekte, deine PDFs, Markierungen, Notizen, Lesezeichen, deine Handschrift auf den Seiten, dein Leseverlauf mit gelesenen Seiten und Lesezeiten sowie deine Einstellungen – wird lokal auf deinem Gerät gespeichert und verarbeitet. Diese Daten werden nicht an mich übertragen. Wenn du die App löschst, werden die Daten auf diesem Gerät gelöscht.</p>
           <p>Wenn du auf deinem Gerät ein iCloud-Backup oder ein Backup auf einem Computer eingeschaltet hast, sichert Apple die Daten der App wie die anderer Apps mit. Dafür gilt die <a href="https://www.apple.com/at/legal/privacy/" target="_blank" rel="noopener noreferrer">Datenschutzrichtlinie von Apple</a>.</p>
 
           <h2>3. Import von PDFs und Export von Markierungen</h2>
@@ -942,8 +942,9 @@ def huginn_privacy(email: str) -> str:
           <h2>4. Passwortgeschützte PDFs</h2>
           <p>Wenn ein PDF mit einem Passwort geschützt ist, fragt Huginn beim Öffnen danach. Das Passwort wird nur zum Öffnen auf deinem Gerät verwendet und nicht gespeichert.</p>
 
-          <h2>5. Keine Synchronisierung</h2>
-          <p>Huginn gleicht derzeit keine Daten zwischen deinen Geräten ab und stellt keine Verbindung zum Internet her. Sollte später eine Synchronisierung dazukommen, steht hier vorher, wie sie funktioniert und wo Daten gespeichert werden.</p>
+          <h2>5. Synchronisierung über iCloud</h2>
+          <p>Wenn du auf deinem Gerät bei iCloud angemeldet bist und in Huginn unter <em>Einstellungen &rsaquo; Synchronisierung</em> den Schalter „Mit iCloud synchronisieren“ eingeschaltet lässt, gleicht Huginn deine Bibliothek zwischen deinen Geräten ab: Projekte, deine PDFs, Markierungen, Notizen, Lesezeichen, deine Handschrift und deinen Leseverlauf. Die Daten liegen dann zusätzlich in deinem privaten iCloud-Speicher bei Apple (CloudKit), der zu deinem Apple Account gehört. Ich als Entwickler kann diese Daten weder einsehen noch abrufen; es gibt keinen Server von mir, über den sie laufen. Für die Speicherung bei Apple gilt die <a href="https://www.apple.com/at/legal/privacy/" target="_blank" rel="noopener noreferrer">Datenschutzrichtlinie von Apple</a>.</p>
+          <p>Du kannst die Synchronisierung in den Einstellungen von Huginn jederzeit ausschalten; deine Bibliothek bleibt dann auf dem Gerät. Was bereits in deiner iCloud liegt, kannst du in den Einstellungen deines Geräts unter deinem Namen bei <em>iCloud &rsaquo; Speicher</em> löschen. Ohne iCloud-Anmeldung bleibt alles ausschließlich auf deinem Gerät. Darüber hinaus stellt Huginn keine Verbindung zum Internet her.</p>
 
           <h2>6. Absturzberichte und Statistiken von Apple</h2>
           <p>Wenn du in den iOS-Einstellungen zugestimmt hast, Analysedaten mit App-Entwicklern zu teilen, stellt Apple mir anonymisierte Absturzberichte und zusammengefasste Nutzungsstatistiken (z.&nbsp;B. Anzahl der Installationen) zur Verfügung. Daraus kann ich keine Rückschlüsse auf dich als Person ziehen. Du kannst das unter <em>Datenschutz &amp; Sicherheit &rsaquo; Analyse &amp; Verbesserungen</em> ausschalten. Wenn du eine Testversion über TestFlight nutzt, gelten dafür zusätzlich die Bedingungen von Apple für TestFlight.</p>
@@ -960,7 +961,7 @@ def huginn_privacy(email: str) -> str:
 """,
         en=f"""
           <div class="legal-summary">
-            <p><strong>In short:</strong> Huginn needs no account, shows no ads, contains no analytics or tracking tools and currently runs no servers of its own. Your PDFs, highlights, notes, handwriting and reading history stay on your device. I, the developer, have no access to them.</p>
+            <p><strong>In short:</strong> Huginn needs no account, shows no ads, contains no analytics or tracking tools and runs no servers of its own. Your PDFs, highlights, notes, handwriting and reading history are kept on your device and, if you leave sync switched on, in your own iCloud. I, the developer, have no access to them.</p>
           </div>
 
           <h3>1. Controller</h3>
@@ -972,7 +973,7 @@ def huginn_privacy(email: str) -> str:
           </address>
 
           <h3>2. Data on your device</h3>
-          <p>Everything you create, import and record while reading in Huginn – projects, your PDFs, highlights, notes, bookmarks, your handwriting on the pages, your reading history with pages read and reading times, and your settings – is stored and processed locally on your device. This data is not sent to me or to third parties. If you delete the app, this data is deleted too.</p>
+          <p>Everything you create, import and record while reading in Huginn – projects, your PDFs, highlights, notes, bookmarks, your handwriting on the pages, your reading history with pages read and reading times, and your settings – is stored and processed locally on your device. This data is not sent to me. If you delete the app, the data on that device is deleted.</p>
           <p>If you have turned on iCloud Backup or a backup to a computer for your device, Apple backs up the app's data along with that of your other apps. <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple's Privacy Policy</a> applies to that.</p>
 
           <h3>3. Importing PDFs and exporting highlights</h3>
@@ -981,8 +982,9 @@ def huginn_privacy(email: str) -> str:
           <h3>4. Password-protected PDFs</h3>
           <p>If a PDF is protected by a password, Huginn asks for it when opening the file. The password is used only to open the file on your device and is not stored.</p>
 
-          <h3>5. No sync</h3>
-          <p>Huginn currently does not sync data between your devices and makes no connection to the internet. If syncing is added later, this page will say beforehand how it works and where data is stored.</p>
+          <h3>5. Sync through iCloud</h3>
+          <p>If you are signed in to iCloud on your device and leave the switch "Sync with iCloud" on under <em>Settings &rsaquo; Sync</em> in Huginn, Huginn syncs your library between your devices: projects, your PDFs, highlights, notes, bookmarks, your handwriting and your reading history. The data is then also kept in your private iCloud storage at Apple (CloudKit), which belongs to your Apple Account. I, the developer, can neither see nor retrieve this data; it does not pass through any server of mine. <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple's Privacy Policy</a> applies to the storage at Apple.</p>
+          <p>You can switch sync off in Huginn's settings at any time; your library then stays on the device. What is already in your iCloud can be deleted in your device's Settings under your name, in <em>iCloud &rsaquo; Storage</em>. Without an iCloud sign-in everything stays on your device only. Beyond that, Huginn makes no connection to the internet.</p>
 
           <h3>6. Crash reports and statistics from Apple</h3>
           <p>If you agreed in iOS Settings to share analytics with app developers, Apple gives me anonymised crash reports and aggregated usage statistics (such as the number of installs). These don't let me identify you. You can turn this off under <em>Privacy &amp; Security &rsaquo; Analytics &amp; Improvements</em>. If you use a test version through TestFlight, Apple's terms for TestFlight apply to it as well.</p>

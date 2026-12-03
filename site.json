@@ -151,7 +151,7 @@
     "summary": "A PDF reader made for studying: keep each course's scripts together in a project, highlight and write on the pages, and see how much you read each day.",
     "support_email": "lukas.geyer03@icloud.com",
     "platforms": "iPhone · iPad · Mac",
-    "pricing": "Not decided yet",
+    "pricing": "Free",
     "accent": {
       "light": "#2663C9",
       "dark": "#77B0FF"
@@ -170,11 +170,15 @@
       },
       {
         "title": "Find it again",
-        "text": "Search inside a PDF, jump through its contents and your named bookmarks, and export all highlights and notes of a document as text."
+        "text": "Search inside a PDF, jump through its contents and your named, coloured bookmarks, and export all highlights and notes of a document as text."
       },
       {
         "title": "A daily page goal",
         "text": "Set how many pages you want to read per day. Statistics show pages, reading time and your streak."
+      },
+      {
+        "title": "On all your devices",
+        "text": "Your library syncs between iPhone, iPad and Mac through your own iCloud, with highlights, notes, handwriting and reading progress."
       }
     ]
   },

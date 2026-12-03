@@ -39,6 +39,7 @@ Muninn now runs as a real app on the iPhone. It is in development and not on the
 ### Anki Decks
 
 - **Import:** An Anki deck file (`.apkg`) is converted into Muninn's own card types, including home-made multiple choice and image occlusion that many decks build by hand. Review history and due dates come along. Both of Anki's file formats work.
+- **Importing Again:** A deck you already imported is not added twice. Muninn adds only the cards that are new and tells you how many were already there.
 - **Export:** A deck goes back to Anki as the deck Anki knew, so Anki updates its notes instead of duplicating them.
 
 ### Settings

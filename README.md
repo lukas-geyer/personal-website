@@ -4,9 +4,9 @@ The website for my apps: **Semestra** (study planner), **Paradeiser** (interval 
 
 ## Structure
 
-- `site.json`: Name, start page copy, contact email, links, and one block per app (see "The App Blocks in site.json").
+- `site.json`: Name, address (`url`, required), start page copy, contact email, links, and one block per app (see "The App Blocks in site.json").
 - `content/semestra/*.md`, `content/paradeiser/*.md`, `content/huginn/*.md`, `content/muninn/*.md`: One changelog entry per version.
-- `assets/`: Stylesheet (`styles.css`), script (`site.js`) and images (`img/`: app icons and screenshots). Everything in this folder is copied to the site root.
+- `assets/`: Stylesheet (`styles.css`), script (`site.js`) and images (`img/`: app icons and screenshots). Everything in this folder is copied to the site root; the stylesheet is published without its comments and with the apps' accent colours added.
 - `build.py`: The builder. It also holds the privacy policies and the imprint, and writes everything into `dist/` (pages, RSS feed, sitemap, favicon, 404 page, `CNAME`, `.nojekyll`).
 - `.github/workflows/pages.yml`: Builds and deploys `dist/` to GitHub Pages on every push to `main`.
 
@@ -16,7 +16,7 @@ The website for my apps: **Semestra** (study planner), **Paradeiser** (interval 
 
 | Address | What it is |
 | --- | --- |
-| `/` | Start page: one sentence, the three apps, the latest updates |
+| `/` | Start page: one sentence, the four apps, the latest updates |
 | `/semestra/`, `/paradeiser/`, `/huginn/`, `/muninn/` | One page per app: hero, features, facts, changelog |
 | `/semestra/privacy-policy/`, `/paradeiser/privacy-policy/`, `/huginn/privacy/`, `/muninn/privacy/` | Privacy policies, German and English |
 | `/paradeiser/privacy/` | An older address that forwards to `/paradeiser/privacy-policy/` |
@@ -111,7 +111,7 @@ The builder understands a deliberately small subset:
 
 ## Legal Pages
 
-The privacy policies (`/semestra/privacy-policy/`, `/paradeiser/privacy-policy/`, `/huginn/privacy/`, `/muninn/privacy/`) and the imprint (`/imprint/`) are written in `build.py`, in German and English, one after the other on the same page (`#de` and `#en` jump to each). They are legal texts: change their wording only on purpose. When an app starts handling data differently, update its policy and the "Stand / Last updated" date in both languages. Semestra's app links to `https://semestra.at/privacy/`, which lives in the separate `semestra-website` repository: keep the two in step.
+The privacy policies (`/semestra/privacy-policy/`, `/paradeiser/privacy-policy/`, `/huginn/privacy/`, `/muninn/privacy/`) and the imprint (`/imprint/`) are written in `build.py`, in German and English, one after the other on the same page (`#de` and `#en` jump to each). Each policy is one function that holds only its two texts and their dates; the frame around them (way back, language switch, titles) is shared. They are legal texts: change their wording only on purpose. When an app starts handling data differently, update its policy and the "Stand / Last updated" date in both languages. Semestra's app links to `https://semestra.at/privacy/`, which lives in the separate `semestra-website` repository: keep the two in step.
 
 Each page has one main heading, the German title. The English title is therefore an `h2` and the English sections are `h3`, while the German sections are `h2`; both look the same.
 

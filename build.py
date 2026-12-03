@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import datetime
 import email.utils
+import functools
 import hashlib
 import html
 import json
@@ -153,6 +154,13 @@ def load_updates(key: str) -> list[dict]:
     return items
 
 
+def newest_first(site: dict, updates: dict[str, list[dict]]) -> list[dict]:
+    """Every app's changelog entries in one list, newest first, each with its app's name as "app"."""
+    merged = [dict(u, app=site[key]["name"]) for key in APP_KEYS for u in updates[key]]
+    return sorted(merged, key=lambda u: u["date"], reverse=True)
+
+
+@functools.cache
 def image_size(name: str) -> tuple[int, int]:
     """Width and height of a PNG or JPEG in assets/img/, read from the file itself, so that a
     replaced image gets the right width and height attributes without anyone typing numbers."""
@@ -232,7 +240,8 @@ def app_icon(key: str, app: dict, size: int, transition: bool = False) -> str:
 def device(shot: dict, lazy: bool = True) -> str:
     """A screenshot in a rounded, device-like frame drawn by the stylesheet."""
     width, height = image_size(shot["file"])
-    loading = ' loading="lazy" decoding="async"' if lazy else ""
+    # The one screenshot that is on screen at once (the start page's first tile) is fetched first.
+    loading = ' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
     return (
         f'<figure class="device"><div class="device-frame">'
         f'<img src="/img/{html.escape(shot["file"])}" width="{width}" height="{height}"{loading} '
@@ -294,7 +303,7 @@ def page_layout(
     name = html.escape(site["name"])
     title_attr = html.escape(title)
     desc_attr = html.escape(description or site.get("tagline", ""))
-    site_url = site.get("url", "").rstrip("/")
+    site_url = site["url"].rstrip("/")
 
     head_meta = [
         f'<meta name="description" content="{desc_attr}" />',
@@ -306,7 +315,7 @@ def page_layout(
     ]
     if path is None:
         head_meta.append('<meta name="robots" content="noindex" />')
-    elif site_url:
+    else:
         page_url = html.escape(site_url + path)
         head_meta.append(f'<meta property="og:url" content="{page_url}" />')
         head_meta.append(f'<link rel="canonical" href="{page_url}" />')
@@ -405,18 +414,13 @@ def home_tile(site: dict, key: str, first: bool) -> str:
 
 
 def home_page(site: dict, updates: dict[str, list[dict]]) -> str:
-    latest = sorted(
-        (dict(u, app=site[key]["name"]) for key in APP_KEYS for u in updates[key]),
-        key=lambda u: u["date"],
-        reverse=True,
-    )[:5]
     update_rows = "".join(
         f"""<li><a href="{u['url']}" class="update">
   <span class="update-app">{html.escape(u['app'])} {html.escape(u['version'])}</span>
   <span class="update-title">{html.escape(u['title'])}</span>
   <span class="update-date">{time_tag(u['date'])}</span>
 </a></li>"""
-        for u in latest
+        for u in newest_first(site, updates)[:5]
     )
     sem, par = site["semestra"], site["paradeiser"]
     return f"""
@@ -654,29 +658,58 @@ NOT_FOUND_PAGE = """
 # one h1, the German title. The English title is therefore an h2 and the English sections are h3;
 # the stylesheet sets both languages the same.
 
-def semestra_privacy(support_email: str) -> str:
+def legal_article(lang: str, eyebrow: list[str], title: str, body: str, subtitle: str = "") -> str:
+    """One language of a legal page: the line above the title, the title and the text."""
+    heading = "h1" if lang == "de" else "h2"
+    line = " <span>&middot;</span> ".join(f"<span>{part}</span>" for part in eyebrow)
+    return f"""<article id="{lang}" lang="{lang}">
+        <header class="legal-header">
+          <p class="eyebrow">{line}</p>
+          <{heading} class="legal-title">{title}</{heading}>
+          {f'<p class="legal-subtitle">{subtitle}</p>' if subtitle else ''}
+        </header>
+        <div class="prose">{body}</div>
+      </article>"""
+
+
+def legal_page(back_href: str, back_label: str, de: str, en: str) -> str:
+    """The frame of a legal page: the way back, the language switch, German first, then English."""
     return f"""
     <div class="legal">
       <div class="legal-bar">
-        <a href="/semestra/">&larr; Back to Semestra</a>
+        <a href="{back_href}">&larr; {back_label}</a>
         <nav class="lang-switch" aria-label="Language">
           <a href="#de" lang="de" hreflang="de">Deutsch</a>
           <a href="#en" hreflang="en">English</a>
         </nav>
       </div>
 
-      <article id="de" lang="de">
-        <header class="legal-header">
-          <p class="eyebrow">
-            <span>Datenschutzerklärung</span>
-            <span>&middot;</span>
-            <span>Semestra</span>
-            <span>&middot;</span>
-            <span>Stand: 24. November 2026</span>
-          </p>
-          <h1 class="legal-title">Datenschutzerklärung für Semestra</h1>
-        </header>
-        <div class="prose">
+      {de}
+
+      <hr class="legal-divider" />
+
+      {en}
+    </div>
+    """
+
+
+def privacy_policy(name: str, stand: str, updated: str, de: str, en: str) -> str:
+    """An app's privacy policy. `stand` and `updated` are the date of the text, in German and English."""
+    return legal_page(
+        f"/{name.lower()}/",
+        f"Back to {name}",
+        de=legal_article("de", ["Datenschutzerklärung", name, f"Stand: {stand}"], f"Datenschutzerklärung für {name}", de),
+        en=legal_article("en", ["Privacy Policy", name, f"Last updated: {updated}"], f"{name} Privacy Policy", en),
+    )
+
+
+# The four policies, by app. Each takes the app's contact address.
+def semestra_privacy(email: str) -> str:
+    return privacy_policy(
+        "Semestra",
+        stand="24. November 2026",
+        updated="24 November 2026",
+        de=f"""
           <div class="legal-summary">
             <p><strong>Kurz gesagt:</strong> Semestra braucht kein Konto, enthält keine Werbung, keine Analyse- oder Tracking-Tools und betreibt keine eigenen Server. Deine Prüfungen, dein Lernplan und dein Fortschritt bleiben auf deinem Gerät – oder, wenn du die iCloud-Synchronisierung einschaltest, in deinem eigenen iCloud-Account. Ich als Entwickler habe keinen Zugriff darauf.</p>
           </div>
@@ -686,7 +719,7 @@ def semestra_privacy(support_email: str) -> str:
             Lukas Geyer<br />
             Ghegagasse 13/32<br />
             8020 Graz, Österreich<br />
-            E-Mail: <a href="mailto:{support_email}">{support_email}</a>
+            E-Mail: <a href="mailto:{email}">{email}</a>
           </address>
 
           <h2>2. Daten auf deinem Gerät</h2>
@@ -725,23 +758,8 @@ def semestra_privacy(support_email: str) -> str:
 
           <h2>13. Änderungen</h2>
           <p>Wenn sich Semestra ändert, passe ich diese Datenschutzerklärung an. Es gilt jeweils die hier veröffentlichte Fassung. Weitere Angaben findest du im <a href="/imprint/">Impressum</a>.</p>
-        </div>
-      </article>
-
-      <hr class="legal-divider" />
-
-      <article id="en" lang="en">
-        <header class="legal-header">
-          <p class="eyebrow">
-            <span>Privacy Policy</span>
-            <span>&middot;</span>
-            <span>Semestra</span>
-            <span>&middot;</span>
-            <span>Last updated: 24 November 2026</span>
-          </p>
-          <h2 class="legal-title">Semestra Privacy Policy</h2>
-        </header>
-        <div class="prose">
+""",
+        en=f"""
           <div class="legal-summary">
             <p><strong>In short:</strong> Semestra needs no account, shows no ads, contains no analytics or tracking tools and runs no servers of its own. Your exams, study plan and progress stay on your device – or, if you turn on iCloud sync, in your own iCloud account. I, the developer, have no access to them.</p>
           </div>
@@ -751,7 +769,7 @@ def semestra_privacy(support_email: str) -> str:
             Lukas Geyer<br />
             Ghegagasse 13/32<br />
             8020 Graz, Austria<br />
-            Email: <a href="mailto:{support_email}">{support_email}</a>
+            Email: <a href="mailto:{email}">{email}</a>
           </address>
 
           <h3>2. Data on your device</h3>
@@ -790,35 +808,16 @@ def semestra_privacy(support_email: str) -> str:
 
           <h3>13. Changes</h3>
           <p>If Semestra changes, I will update this privacy policy. The version published here always applies. See the <a href="/imprint/#en">legal notice</a> for provider details.</p>
-        </div>
-      </article>
-    </div>
-    """
+""",
+    )
 
 
-def paradeiser_privacy(paradeiser_email: str) -> str:
-    return f"""
-    <div class="legal">
-      <div class="legal-bar">
-        <a href="/paradeiser/">&larr; Back to Paradeiser</a>
-        <nav class="lang-switch" aria-label="Language">
-          <a href="#de" lang="de" hreflang="de">Deutsch</a>
-          <a href="#en" hreflang="en">English</a>
-        </nav>
-      </div>
-
-      <article id="de" lang="de">
-        <header class="legal-header">
-          <p class="eyebrow">
-            <span>Datenschutzerklärung</span>
-            <span>&middot;</span>
-            <span>Paradeiser</span>
-            <span>&middot;</span>
-            <span>Stand: 24. November 2026</span>
-          </p>
-          <h1 class="legal-title">Datenschutzerklärung für Paradeiser</h1>
-        </header>
-        <div class="prose">
+def paradeiser_privacy(email: str) -> str:
+    return privacy_policy(
+        "Paradeiser",
+        stand="24. November 2026",
+        updated="24 November 2026",
+        de=f"""
           <div class="legal-summary">
             <p><strong>Kurz gesagt:</strong> Paradeiser braucht kein Konto, enthält keine Werbung, keine Analyse- oder Tracking-Tools und betreibt keine eigenen Server. Deine Fokus-Sitzungen, Presets, Tags, Meilensteine und Einstellungen bleiben auf deinem Gerät. Ich als Entwickler habe keinen Zugriff darauf.</p>
           </div>
@@ -828,7 +827,7 @@ def paradeiser_privacy(paradeiser_email: str) -> str:
             Lukas Geyer<br />
             Ghegagasse 13/32<br />
             8020 Graz, Österreich<br />
-            E-Mail: <a href="mailto:{paradeiser_email}">{paradeiser_email}</a>
+            E-Mail: <a href="mailto:{email}">{email}</a>
           </address>
 
           <h2>2. Daten auf deinem Gerät</h2>
@@ -864,23 +863,8 @@ def paradeiser_privacy(paradeiser_email: str) -> str:
 
           <h2>12. Änderungen</h2>
           <p>Wenn sich Paradeiser ändert, passe ich diese Datenschutzerklärung an. Es gilt jeweils die hier veröffentlichte Fassung. Weitere Angaben findest du im <a href="/imprint/">Impressum</a>.</p>
-        </div>
-      </article>
-
-      <hr class="legal-divider" />
-
-      <article id="en" lang="en">
-        <header class="legal-header">
-          <p class="eyebrow">
-            <span>Privacy Policy</span>
-            <span>&middot;</span>
-            <span>Paradeiser</span>
-            <span>&middot;</span>
-            <span>Last updated: 24 November 2026</span>
-          </p>
-          <h2 class="legal-title">Paradeiser Privacy Policy</h2>
-        </header>
-        <div class="prose">
+""",
+        en=f"""
           <div class="legal-summary">
             <p><strong>In short:</strong> Paradeiser needs no account, shows no ads, contains no analytics or tracking tools and runs no servers of its own. Your focus sessions, presets, tags, milestones and settings stay on your device. I, the developer, have no access to them.</p>
           </div>
@@ -890,7 +874,7 @@ def paradeiser_privacy(paradeiser_email: str) -> str:
             Lukas Geyer<br />
             Ghegagasse 13/32<br />
             8020 Graz, Austria<br />
-            Email: <a href="mailto:{paradeiser_email}">{paradeiser_email}</a>
+            Email: <a href="mailto:{email}">{email}</a>
           </address>
 
           <h3>2. Data on your device</h3>
@@ -926,35 +910,16 @@ def paradeiser_privacy(paradeiser_email: str) -> str:
 
           <h3>12. Changes</h3>
           <p>If Paradeiser changes, I will update this privacy policy. The version published here always applies. See the <a href="/imprint/#en">legal notice</a> for provider details.</p>
-        </div>
-      </article>
-    </div>
-    """
+""",
+    )
 
 
-def huginn_privacy(huginn_email: str) -> str:
-    return f"""
-    <div class="legal">
-      <div class="legal-bar">
-        <a href="/huginn/">&larr; Back to Huginn</a>
-        <nav class="lang-switch" aria-label="Language">
-          <a href="#de" lang="de" hreflang="de">Deutsch</a>
-          <a href="#en" hreflang="en">English</a>
-        </nav>
-      </div>
-
-      <article id="de" lang="de">
-        <header class="legal-header">
-          <p class="eyebrow">
-            <span>Datenschutzerklärung</span>
-            <span>&middot;</span>
-            <span>Huginn</span>
-            <span>&middot;</span>
-            <span>Stand: 3. Dezember 2026</span>
-          </p>
-          <h1 class="legal-title">Datenschutzerklärung für Huginn</h1>
-        </header>
-        <div class="prose">
+def huginn_privacy(email: str) -> str:
+    return privacy_policy(
+        "Huginn",
+        stand="3. Dezember 2026",
+        updated="3 December 2026",
+        de=f"""
           <div class="legal-summary">
             <p><strong>Kurz gesagt:</strong> Huginn braucht kein Konto, enthält keine Werbung, keine Analyse- oder Tracking-Tools und betreibt derzeit keine eigenen Server. Deine PDFs, Markierungen, Notizen, deine Handschrift und dein Leseverlauf bleiben auf deinem Gerät. Ich als Entwickler habe keinen Zugriff darauf.</p>
           </div>
@@ -964,7 +929,7 @@ def huginn_privacy(huginn_email: str) -> str:
             Lukas Geyer<br />
             Ghegagasse 13/32<br />
             8020 Graz, Österreich<br />
-            E-Mail: <a href="mailto:{huginn_email}">{huginn_email}</a>
+            E-Mail: <a href="mailto:{email}">{email}</a>
           </address>
 
           <h2>2. Daten auf deinem Gerät</h2>
@@ -992,23 +957,8 @@ def huginn_privacy(huginn_email: str) -> str:
 
           <h2>9. Änderungen</h2>
           <p>Wenn sich Huginn ändert, passe ich diese Datenschutzerklärung an. Es gilt jeweils die hier veröffentlichte Fassung. Weitere Angaben findest du im <a href="/imprint/">Impressum</a>.</p>
-        </div>
-      </article>
-
-      <hr class="legal-divider" />
-
-      <article id="en" lang="en">
-        <header class="legal-header">
-          <p class="eyebrow">
-            <span>Privacy Policy</span>
-            <span>&middot;</span>
-            <span>Huginn</span>
-            <span>&middot;</span>
-            <span>Last updated: 3 December 2026</span>
-          </p>
-          <h2 class="legal-title">Huginn Privacy Policy</h2>
-        </header>
-        <div class="prose">
+""",
+        en=f"""
           <div class="legal-summary">
             <p><strong>In short:</strong> Huginn needs no account, shows no ads, contains no analytics or tracking tools and currently runs no servers of its own. Your PDFs, highlights, notes, handwriting and reading history stay on your device. I, the developer, have no access to them.</p>
           </div>
@@ -1018,7 +968,7 @@ def huginn_privacy(huginn_email: str) -> str:
             Lukas Geyer<br />
             Ghegagasse 13/32<br />
             8020 Graz, Austria<br />
-            Email: <a href="mailto:{huginn_email}">{huginn_email}</a>
+            Email: <a href="mailto:{email}">{email}</a>
           </address>
 
           <h3>2. Data on your device</h3>
@@ -1046,35 +996,16 @@ def huginn_privacy(huginn_email: str) -> str:
 
           <h3>9. Changes</h3>
           <p>If Huginn changes, I will update this privacy policy. The version published here always applies. See the <a href="/imprint/#en">legal notice</a> for provider details.</p>
-        </div>
-      </article>
-    </div>
-    """
+""",
+    )
 
 
-def muninn_privacy(muninn_email: str) -> str:
-    return f"""
-    <div class="legal">
-      <div class="legal-bar">
-        <a href="/muninn/">&larr; Back to Muninn</a>
-        <nav class="lang-switch" aria-label="Language">
-          <a href="#de" lang="de" hreflang="de">Deutsch</a>
-          <a href="#en" hreflang="en">English</a>
-        </nav>
-      </div>
-
-      <article id="de" lang="de">
-        <header class="legal-header">
-          <p class="eyebrow">
-            <span>Datenschutzerklärung</span>
-            <span>&middot;</span>
-            <span>Muninn</span>
-            <span>&middot;</span>
-            <span>Stand: 25. November 2026</span>
-          </p>
-          <h1 class="legal-title">Datenschutzerklärung für Muninn</h1>
-        </header>
-        <div class="prose">
+def muninn_privacy(email: str) -> str:
+    return privacy_policy(
+        "Muninn",
+        stand="25. November 2026",
+        updated="25 November 2026",
+        de=f"""
           <div class="legal-summary">
             <p><strong>Kurz gesagt:</strong> Muninn braucht kein Konto, enthält keine Werbung, keine Analyse- oder Tracking-Tools und betreibt derzeit keine eigenen Server. Deine Stapel, Karten, Bilder und dein Lernverlauf bleiben auf deinem Gerät. Ich als Entwickler habe keinen Zugriff darauf.</p>
           </div>
@@ -1084,7 +1015,7 @@ def muninn_privacy(muninn_email: str) -> str:
             Lukas Geyer<br />
             Ghegagasse 13/32<br />
             8020 Graz, Österreich<br />
-            E-Mail: <a href="mailto:{muninn_email}">{muninn_email}</a>
+            E-Mail: <a href="mailto:{email}">{email}</a>
           </address>
 
           <h2>2. Daten auf deinem Gerät</h2>
@@ -1112,23 +1043,8 @@ def muninn_privacy(muninn_email: str) -> str:
 
           <h2>9. Änderungen</h2>
           <p>Wenn sich Muninn ändert, passe ich diese Datenschutzerklärung an. Es gilt jeweils die hier veröffentlichte Fassung. Weitere Angaben findest du im <a href="/imprint/">Impressum</a>.</p>
-        </div>
-      </article>
-
-      <hr class="legal-divider" />
-
-      <article id="en" lang="en">
-        <header class="legal-header">
-          <p class="eyebrow">
-            <span>Privacy Policy</span>
-            <span>&middot;</span>
-            <span>Muninn</span>
-            <span>&middot;</span>
-            <span>Last updated: 25 November 2026</span>
-          </p>
-          <h2 class="legal-title">Muninn Privacy Policy</h2>
-        </header>
-        <div class="prose">
+""",
+        en=f"""
           <div class="legal-summary">
             <p><strong>In short:</strong> Muninn needs no account, shows no ads, contains no analytics or tracking tools and currently runs no servers of its own. Your decks, cards, images and review history stay on your device. I, the developer, have no access to them.</p>
           </div>
@@ -1138,7 +1054,7 @@ def muninn_privacy(muninn_email: str) -> str:
             Lukas Geyer<br />
             Ghegagasse 13/32<br />
             8020 Graz, Austria<br />
-            Email: <a href="mailto:{muninn_email}">{muninn_email}</a>
+            Email: <a href="mailto:{email}">{email}</a>
           </address>
 
           <h3>2. Data on your device</h3>
@@ -1166,34 +1082,25 @@ def muninn_privacy(muninn_email: str) -> str:
 
           <h3>9. Changes</h3>
           <p>If Muninn changes, I will update this privacy policy. The version published here always applies. See the <a href="/imprint/#en">legal notice</a> for provider details.</p>
-        </div>
-      </article>
-    </div>
-    """
+""",
+    )
+
+
+PRIVACY_POLICIES = {
+    "semestra": semestra_privacy,
+    "paradeiser": paradeiser_privacy,
+    "huginn": huginn_privacy,
+    "muninn": muninn_privacy,
+}
 
 
 def imprint(support_email: str, site_email: str) -> str:
-    return f"""
-    <div class="legal">
-      <div class="legal-bar">
-        <a href="/">&larr; Home</a>
-        <nav class="lang-switch" aria-label="Language">
-          <a href="#de" lang="de" hreflang="de">Deutsch</a>
-          <a href="#en" hreflang="en">English</a>
-        </nav>
-      </div>
-
-      <article id="de" lang="de">
-        <header class="legal-header">
-          <p class="eyebrow">
-            <span>Impressum</span>
-            <span>&middot;</span>
-            <span>lukasgeyer.com &middot; Semestra &middot; Paradeiser &middot; Huginn &middot; Muninn</span>
-          </p>
-          <h1 class="legal-title">Impressum</h1>
-          <p class="legal-subtitle">Informationen gemäß &sect;&nbsp;5 ECG und Offenlegung gemäß &sect;&nbsp;25 MedienG</p>
-        </header>
-        <div class="prose">
+    return legal_page(
+        "/", "Home",
+        de=legal_article(
+            "de", ["Impressum", "lukasgeyer.com &middot; Semestra &middot; Paradeiser &middot; Huginn &middot; Muninn"], "Impressum",
+            subtitle="Informationen gemäß &sect;&nbsp;5 ECG und Offenlegung gemäß &sect;&nbsp;25 MedienG",
+            body=f"""
           <dl class="legal-dl">
             <dt>Medieninhaber und Diensteanbieter</dt>
             <dd>
@@ -1226,22 +1133,12 @@ def imprint(support_email: str, site_email: str) -> str:
           <h2>Datenschutz</h2>
           <p>Wie die Apps und diese Website mit Daten umgehen, steht in den jeweiligen Datenschutzerklärungen für <a href="/semestra/privacy-policy/#de">Semestra</a>, <a href="/paradeiser/privacy-policy/#de">Paradeiser</a>, <a href="/huginn/privacy/">Huginn</a> und <a href="/muninn/privacy/">Muninn</a>.</p>
           <p class="legal-updated">Stand: 24. November 2026</p>
-        </div>
-      </article>
-
-      <hr class="legal-divider" />
-
-      <article id="en" lang="en">
-        <header class="legal-header">
-          <p class="eyebrow">
-            <span>Legal Notice</span>
-            <span>&middot;</span>
-            <span>lukasgeyer.com &middot; Semestra &middot; Paradeiser &middot; Huginn &middot; Muninn</span>
-          </p>
-          <h2 class="legal-title">Legal Notice</h2>
-          <p class="legal-subtitle">Information under &sect;&nbsp;5 ECG and disclosure under &sect;&nbsp;25 MedienG (Austrian law)</p>
-        </header>
-        <div class="prose">
+""",
+        ),
+        en=legal_article(
+            "en", ["Legal Notice", "lukasgeyer.com &middot; Semestra &middot; Paradeiser &middot; Huginn &middot; Muninn"], "Legal Notice",
+            subtitle="Information under &sect;&nbsp;5 ECG and disclosure under &sect;&nbsp;25 MedienG (Austrian law)",
+            body=f"""
           <dl class="legal-dl">
             <dt>Owner and service provider</dt>
             <dd>
@@ -1274,54 +1171,35 @@ def imprint(support_email: str, site_email: str) -> str:
           <h3>Privacy</h3>
           <p>How the apps and this website handle data is described in the privacy policies for <a href="/semestra/privacy-policy/#en">Semestra</a>, <a href="/paradeiser/privacy-policy/#en">Paradeiser</a>, <a href="/huginn/privacy/#en">Huginn</a> and <a href="/muninn/privacy/">Muninn</a>.</p>
           <p class="legal-updated">Last updated: 24 November 2026</p>
-        </div>
-      </article>
-    </div>
-    """
+""",
+        ),
+    )
 
 
 # ---------------------------------------------------------------- Feeds
 
 def rss_feed(site: dict, updates: dict[str, list[dict]]) -> str:
     """The feed of app updates: one item per changelog entry, newest first."""
-    site_url = site.get("url", "").rstrip("/")
-    entries = sorted(
-        (
-            {
-                "date": u["date"],
-                "title": f"{site[key]['name']} {u['version']}: {u['title']}",
-                "link": site_url + u["url"],
-                "description": u["highlights"],
-            }
-            for key in APP_KEYS
-            for u in updates[key]
-        ),
-        key=lambda item: item["date"],
-        reverse=True,
-    )
-    permalink_attr = "true" if site_url else "false"
+    site_url = site["url"].rstrip("/")
+    entries = newest_first(site, updates)
     items = "\n".join(
         f"""  <item>
-    <title>{html.escape(item['title'])}</title>
-    <link>{html.escape(item['link'])}</link>
-    <guid isPermaLink="{permalink_attr}">{html.escape(item['link'])}</guid>
-    <pubDate>{rfc822(item['date'])}</pubDate>
-    <description>{html.escape(item['description'])}</description>
+    <title>{html.escape(f"{u['app']} {u['version']}: {u['title']}")}</title>
+    <link>{html.escape(site_url + u['url'])}</link>
+    <guid isPermaLink="true">{html.escape(site_url + u['url'])}</guid>
+    <pubDate>{rfc822(u['date'])}</pubDate>
+    <description>{html.escape(u['highlights'])}</description>
   </item>"""
-        for item in entries
-    )
-    channel_links = (
-        f"  <link>{html.escape(site_url)}/</link>\n"
-        f'  <atom:link href="{html.escape(site_url)}/rss.xml" rel="self" type="application/rss+xml" />\n'
-        if site_url
-        else ""
+        for u in entries
     )
     last_build = f"  <lastBuildDate>{rfc822(entries[0]['date'])}</lastBuildDate>\n" if entries else ""
     return f"""<?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
   <title>{html.escape(site['name'])}</title>
-{channel_links}  <description>{html.escape(site['tagline'])}</description>
+  <link>{html.escape(site_url)}/</link>
+  <atom:link href="{html.escape(site_url)}/rss.xml" rel="self" type="application/rss+xml" />
+  <description>{html.escape(site['tagline'])}</description>
   <language>en</language>
 {last_build}{items}
 </channel>
@@ -1352,15 +1230,18 @@ def sitemap(site_url: str, updates: dict[str, list[dict]]) -> str:
 
 def build() -> None:
     site = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
-    site_url = site.get("url", "").rstrip("/")
+    site_url = site["url"].rstrip("/")
     updates = {key: load_updates(key) for key in APP_KEYS}
     site_email = html.escape(site["email"])
     emails = {key: html.escape(site[key].get("support_email", site["email"]).strip()) for key in APP_KEYS}
 
     shutil.rmtree(DIST, ignore_errors=True)
-    shutil.copytree(ASSETS, DIST)  # everything in assets/ is published as-is
-    with (DIST / "styles.css").open("a", encoding="utf-8") as stylesheet:
-        stylesheet.write(accent_css(site))
+    shutil.copytree(ASSETS, DIST)  # everything in assets/ is published as-is, except the stylesheet:
+    # it gets the apps' accents and is sent without its comments and indentation.
+    css = (ASSETS / "styles.css").read_text(encoding="utf-8") + accent_css(site)
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = "\n".join(line.strip() for line in css.splitlines() if line.strip()) + "\n"
+    (DIST / "styles.css").write_text(css, encoding="utf-8")
     (DIST / "favicon.svg").write_text(favicon_svg(site), encoding="utf-8")
 
     # Browsers keep stylesheets and scripts for a while. The address changes with the content, so
@@ -1394,49 +1275,27 @@ def build() -> None:
         )
 
     # 3. Privacy policies
-    write_page(
-        "semestra/privacy-policy/index.html",
-        title=f"Semestra Privacy Policy – {site['name']}",
-        path="/semestra/privacy-policy/",
-        app_key="semestra",
-        content_html=semestra_privacy(emails["semestra"]),
-        description="Datenschutzerklärung der App Semestra / Privacy policy of the Semestra app.",
-    )
-    write_page(
-        "paradeiser/privacy-policy/index.html",
-        title=f"Paradeiser Privacy Policy – {site['name']}",
-        path="/paradeiser/privacy-policy/",
-        app_key="paradeiser",
-        content_html=paradeiser_privacy(emails["paradeiser"]),
-        description="Datenschutzerklärung der App Paradeiser / Privacy policy of the Paradeiser app.",
-    )
-    write_page(
-        "huginn/privacy/index.html",
-        title=f"Huginn Privacy Policy – {site['name']}",
-        path="/huginn/privacy/",
-        app_key="huginn",
-        content_html=huginn_privacy(emails["huginn"]),
-        description="Datenschutzerklärung der App Huginn / Privacy policy of the Huginn app.",
-    )
-    write_page(
-        "muninn/privacy/index.html",
-        title=f"Muninn Privacy Policy – {site['name']}",
-        path="/muninn/privacy/",
-        app_key="muninn",
-        content_html=muninn_privacy(emails["muninn"]),
-        description="Datenschutzerklärung der App Muninn / Privacy policy of the Muninn app.",
-    )
+    for key in APP_KEYS:
+        name = site[key]["name"]
+        write_page(
+            PRIVACY_PATHS[key].strip("/") + "/index.html",
+            title=f"{name} Privacy Policy – {site['name']}",
+            path=PRIVACY_PATHS[key],
+            app_key=key,
+            content_html=PRIVACY_POLICIES[key](emails[key]),
+            description=f"Datenschutzerklärung der App {name} / Privacy policy of the {name} app.",
+        )
 
     # /paradeiser/privacy/ is an older address of the policy: it forwards to the current one.
     (DIST / "paradeiser" / "privacy").mkdir(parents=True, exist_ok=True)
     (DIST / "paradeiser" / "privacy" / "index.html").write_text(
-        """<!DOCTYPE html>
+        f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="robots" content="noindex" />
   <meta http-equiv="refresh" content="0; url=/paradeiser/privacy-policy/" />
-  <link rel="canonical" href="https://lukasgeyer.com/paradeiser/privacy-policy/" />
+  <link rel="canonical" href="{html.escape(site_url)}/paradeiser/privacy-policy/" />
   <title>Redirecting to Paradeiser Privacy Policy…</title>
 </head>
 <body>
@@ -1466,18 +1325,12 @@ def build() -> None:
 
     # 5. RSS feed, sitemap and robots.txt
     (DIST / "rss.xml").write_text(rss_feed(site, updates), encoding="utf-8")
-    robots = "User-agent: *\nAllow: /\n"
-    if site_url:
-        (DIST / "sitemap.xml").write_text(sitemap(site_url, updates), encoding="utf-8")
-        robots += f"Sitemap: {site_url}/sitemap.xml\n"
-    (DIST / "robots.txt").write_text(robots, encoding="utf-8")
+    (DIST / "sitemap.xml").write_text(sitemap(site_url, updates), encoding="utf-8")
+    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site_url}/sitemap.xml\n", encoding="utf-8")
 
     # 6. GitHub Pages metadata (.nojekyll and CNAME)
     (DIST / ".nojekyll").write_text("", encoding="utf-8")
-    if site_url:
-        host = urllib.parse.urlsplit(site_url).hostname
-        if host:
-            (DIST / "CNAME").write_text(f"{host}\n", encoding="utf-8")
+    (DIST / "CNAME").write_text(f"{urllib.parse.urlsplit(site_url).hostname}\n", encoding="utf-8")
 
     counts = ", ".join(f"{len(updates[key])} {site[key]['name']}" for key in APP_KEYS)
     print(f"Built the site with changelog entries for {counts} into {DIST}")

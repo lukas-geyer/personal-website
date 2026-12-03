@@ -266,7 +266,7 @@ a { color: var(--accent); text-decoration: none; }
 }
 .nav-links a[aria-current="page"] { color: var(--text); font-weight: 600; }
 
-/* Phones: the same bar, set a little smaller so that the name and the three apps share one line.
+/* Phones: the same bar, set a little smaller so that the name and the apps share one line.
    On the narrowest screens the apps move to a second line and the bar scrolls away with the page. */
 @media (max-width: 419px) {
   .nav-brand { font-size: 16px; }
@@ -392,7 +392,6 @@ picture { display: contents; }
   background: var(--surface);
   background: color-mix(in srgb, var(--accent) var(--tint), var(--tint-base));
   text-align: center;
-  transition: opacity 0.7s var(--ease-out), transform 0.5s var(--ease-out);
 }
 .tile-text {
   display: flex;
@@ -749,7 +748,6 @@ picture { display: contents; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   [data-reveal].pre { opacity: 1; transform: none; }
   .tile:hover { transform: none; }
-  html { scroll-behavior: auto; }
 }
 
 @media print {

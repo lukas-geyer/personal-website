@@ -1,7 +1,7 @@
 ---
 version: 0.2 (Phase 2)
 title: The First iPhone App
-date: 2026-11-26
+date: 2026-12-03
 platform: iPhone · iOS 26 or later · Mac in development
 status: In development
 highlights: Muninn runs on the iPhone, with studying, a card browser, statistics, an editor for every card type, and Anki import and export
@@ -17,7 +17,8 @@ Muninn now runs as a real app on the iPhone. It is in development and not on the
 
 ### Studying
 
-- **Four Answers:** Again, Hard, Good and Easy, each showing when the card would come back.
+- **A Card That Fills the Screen:** The question stands large on one card, and the answer appears beneath it on the same card. One wide button shows the answer, or you tap the card.
+- **Four Answers:** Again, Hard, Good and Easy, each showing when the card would come back. Good is highlighted as the usual choice.
 - **Undo:** A tap on the wrong button can be taken back, and the card comes up again.
 - **Multiple Choice You Can Tick:** Tap the options you think are right and Muninn shows which were right, which were wrong and which you missed.
 - **Image Occlusion, Cloze and Typed Answers:** Covered parts of an image, gaps in a text and answers you type are all built in as card types.

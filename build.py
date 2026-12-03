@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Zero-dependency static site generator for lukasgeyer.com: the start page, one page per app
-(Semestra, Paradeiser, Muninn) with its changelog, the privacy policies, the imprint and the feeds.
+(Semestra, Paradeiser, Huginn, Muninn) with its changelog, the privacy policies, the imprint and the feeds.
 Usage: python3 build.py
 """
 
@@ -24,10 +24,11 @@ ASSETS = ROOT / "assets"
 DIST = ROOT / "dist"
 
 # The apps, in the order they appear in the navigation and on the start page.
-APP_KEYS = ("semestra", "paradeiser", "muninn")
+APP_KEYS = ("semestra", "paradeiser", "huginn", "muninn")
 PRIVACY_PATHS = {
     "semestra": "/semestra/privacy-policy/",
     "paradeiser": "/paradeiser/privacy-policy/",
+    "huginn": "/huginn/privacy/",
     "muninn": "/muninn/privacy/",
 }
 
@@ -264,7 +265,7 @@ def accent_css(site: dict) -> str:
 
 def favicon_svg(site: dict) -> str:
     """A neutral mark for the site: one dot per app, in the apps' accent colours."""
-    places = ((16, 10.4), (9.8, 21), (22.2, 21))
+    places = ((10.2, 10.2), (21.8, 10.2), (10.2, 21.8), (21.8, 21.8))
     dots = "".join(
         f'<circle cx="{x}" cy="{y}" r="3.7" fill="{site[key]["accent"]["dark"]}"/>'
         for (x, y), key in zip(places, APP_KEYS)
@@ -602,8 +603,9 @@ def about_page(site: dict) -> str:
         <p>
           I study in Graz and build the apps I wanted for my own semesters:
           <a href="/semestra/"><strong>Semestra</strong></a>, a study planner,
-          <a href="/paradeiser/"><strong>Paradeiser</strong></a>, an interval timer, and
-          <a href="/muninn/"><strong>Muninn</strong></a>, a flashcard app that is still in its early days.
+          <a href="/paradeiser/"><strong>Paradeiser</strong></a>, an interval timer, and two that are
+          still in their early days: <a href="/huginn/"><strong>Huginn</strong></a>, a reader for lecture notes,
+          and <a href="/muninn/"><strong>Muninn</strong></a>, a flashcard app.
         </p>
         <p>
           They share a few rules. They need no account, show no ads and contain no tracking.
@@ -930,6 +932,126 @@ def paradeiser_privacy(paradeiser_email: str) -> str:
     """
 
 
+def huginn_privacy(huginn_email: str) -> str:
+    return f"""
+    <div class="legal">
+      <div class="legal-bar">
+        <a href="/huginn/">&larr; Back to Huginn</a>
+        <nav class="lang-switch" aria-label="Language">
+          <a href="#de" lang="de" hreflang="de">Deutsch</a>
+          <a href="#en" hreflang="en">English</a>
+        </nav>
+      </div>
+
+      <article id="de" lang="de">
+        <header class="legal-header">
+          <p class="eyebrow">
+            <span>Datenschutzerklärung</span>
+            <span>&middot;</span>
+            <span>Huginn</span>
+            <span>&middot;</span>
+            <span>Stand: 3. Dezember 2026</span>
+          </p>
+          <h1 class="legal-title">Datenschutzerklärung für Huginn</h1>
+        </header>
+        <div class="prose">
+          <div class="legal-summary">
+            <p><strong>Kurz gesagt:</strong> Huginn braucht kein Konto, enthält keine Werbung, keine Analyse- oder Tracking-Tools und betreibt derzeit keine eigenen Server. Deine PDFs, Markierungen, Notizen, deine Handschrift und dein Leseverlauf bleiben auf deinem Gerät. Ich als Entwickler habe keinen Zugriff darauf.</p>
+          </div>
+
+          <h2>1. Verantwortlicher</h2>
+          <address class="legal-address">
+            Lukas Geyer<br />
+            Ghegagasse 13/32<br />
+            8020 Graz, Österreich<br />
+            E-Mail: <a href="mailto:{huginn_email}">{huginn_email}</a>
+          </address>
+
+          <h2>2. Daten auf deinem Gerät</h2>
+          <p>Alles, was du in Huginn anlegst, importierst und beim Lesen aufzeichnest – Projekte, deine PDFs, Markierungen, Notizen, Lesezeichen, deine Handschrift auf den Seiten, dein Leseverlauf mit gelesenen Seiten und Lesezeiten sowie deine Einstellungen – wird lokal auf deinem Gerät gespeichert und verarbeitet. Diese Daten werden nicht an mich oder an Dritte übertragen. Wenn du die App löschst, werden auch diese Daten gelöscht.</p>
+          <p>Wenn du auf deinem Gerät ein iCloud-Backup oder ein Backup auf einem Computer eingeschaltet hast, sichert Apple die Daten der App wie die anderer Apps mit. Dafür gilt die <a href="https://www.apple.com/at/legal/privacy/" target="_blank" rel="noopener noreferrer">Datenschutzrichtlinie von Apple</a>.</p>
+
+          <h2>3. Import von PDFs und Export von Markierungen</h2>
+          <p>Wenn du ein PDF importierst, wählst du es über die Dateiauswahl von Apple aus. Huginn erhält nur die Dateien, die du auswählst, und legt eine eigene Kopie davon auf deinem Gerät ab; die ursprüngliche Datei wird nicht verändert. Wenn du die Markierungen und Notizen eines PDFs exportierst, erstellt Huginn einen Text und übergibt ihn an das Teilen-Menü deines Geräts; wohin er geht, entscheidest du selbst. Huginn versendet dabei nichts von sich aus.</p>
+
+          <h2>4. Passwortgeschützte PDFs</h2>
+          <p>Wenn ein PDF mit einem Passwort geschützt ist, fragt Huginn beim Öffnen danach. Das Passwort wird nur zum Öffnen auf deinem Gerät verwendet und nicht gespeichert.</p>
+
+          <h2>5. Keine Synchronisierung</h2>
+          <p>Huginn gleicht derzeit keine Daten zwischen deinen Geräten ab und stellt keine Verbindung zum Internet her. Sollte später eine Synchronisierung dazukommen, steht hier vorher, wie sie funktioniert und wo Daten gespeichert werden.</p>
+
+          <h2>6. Absturzberichte und Statistiken von Apple</h2>
+          <p>Wenn du in den iOS-Einstellungen zugestimmt hast, Analysedaten mit App-Entwicklern zu teilen, stellt Apple mir anonymisierte Absturzberichte und zusammengefasste Nutzungsstatistiken (z.&nbsp;B. Anzahl der Installationen) zur Verfügung. Daraus kann ich keine Rückschlüsse auf dich als Person ziehen. Du kannst das unter <em>Datenschutz &amp; Sicherheit &rsaquo; Analyse &amp; Verbesserungen</em> ausschalten. Wenn du eine Testversion über TestFlight nutzt, gelten dafür zusätzlich die Bedingungen von Apple für TestFlight.</p>
+
+          <h2>7. Diese Website</h2>
+          <p>Beim Aufruf von lukasgeyer.com verarbeitet der Hosting-Anbieter GitHub, Inc. (USA) über GitHub Pages technisch notwendige Daten wie deine IP-Adresse, Datum und Uhrzeit sowie die aufgerufene Seite, um die Website auszuliefern und abzusichern (Art. 6 Abs. 1 lit. f DSGVO). GitHub kann diese Daten in den USA verarbeiten; die Übermittlung stützt sich auf das EU-US Data Privacy Framework. Näheres in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von GitHub</a>. Die Website verwendet keine Cookies und keine Analyse-Tools.</p>
+
+          <h2>8. Deine Rechte</h2>
+          <p>Du hast nach der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Da ich keine personenbezogenen Daten über dich speichere, kann ich dir in der Regel nur bestätigen, dass keine vorhanden sind. Schreib mir dazu gern an die oben genannte E-Mail-Adresse.</p>
+          <p>Außerdem kannst du dich bei der Aufsichtsbehörde beschweren. In Österreich ist das die <a href="https://www.dsb.gv.at" target="_blank" rel="noopener noreferrer">Österreichische Datenschutzbehörde</a>, Barichgasse 40–42, 1030 Wien.</p>
+
+          <h2>9. Änderungen</h2>
+          <p>Wenn sich Huginn ändert, passe ich diese Datenschutzerklärung an. Es gilt jeweils die hier veröffentlichte Fassung. Weitere Angaben findest du im <a href="/imprint/">Impressum</a>.</p>
+        </div>
+      </article>
+
+      <hr class="legal-divider" />
+
+      <article id="en" lang="en">
+        <header class="legal-header">
+          <p class="eyebrow">
+            <span>Privacy Policy</span>
+            <span>&middot;</span>
+            <span>Huginn</span>
+            <span>&middot;</span>
+            <span>Last updated: 3 December 2026</span>
+          </p>
+          <h2 class="legal-title">Huginn Privacy Policy</h2>
+        </header>
+        <div class="prose">
+          <div class="legal-summary">
+            <p><strong>In short:</strong> Huginn needs no account, shows no ads, contains no analytics or tracking tools and currently runs no servers of its own. Your PDFs, highlights, notes, handwriting and reading history stay on your device. I, the developer, have no access to them.</p>
+          </div>
+
+          <h3>1. Controller</h3>
+          <address class="legal-address">
+            Lukas Geyer<br />
+            Ghegagasse 13/32<br />
+            8020 Graz, Austria<br />
+            Email: <a href="mailto:{huginn_email}">{huginn_email}</a>
+          </address>
+
+          <h3>2. Data on your device</h3>
+          <p>Everything you create, import and record while reading in Huginn – projects, your PDFs, highlights, notes, bookmarks, your handwriting on the pages, your reading history with pages read and reading times, and your settings – is stored and processed locally on your device. This data is not sent to me or to third parties. If you delete the app, this data is deleted too.</p>
+          <p>If you have turned on iCloud Backup or a backup to a computer for your device, Apple backs up the app's data along with that of your other apps. <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple's Privacy Policy</a> applies to that.</p>
+
+          <h3>3. Importing PDFs and exporting highlights</h3>
+          <p>When you import a PDF, you choose it through Apple's file picker. Huginn receives only the files you choose and keeps its own copy of them on your device; the original file is not changed. When you export the highlights and notes of a PDF, Huginn creates a text and hands it to your device's share sheet; where it goes is your decision. Huginn sends nothing by itself.</p>
+
+          <h3>4. Password-protected PDFs</h3>
+          <p>If a PDF is protected by a password, Huginn asks for it when opening the file. The password is used only to open the file on your device and is not stored.</p>
+
+          <h3>5. No sync</h3>
+          <p>Huginn currently does not sync data between your devices and makes no connection to the internet. If syncing is added later, this page will say beforehand how it works and where data is stored.</p>
+
+          <h3>6. Crash reports and statistics from Apple</h3>
+          <p>If you agreed in iOS Settings to share analytics with app developers, Apple gives me anonymised crash reports and aggregated usage statistics (such as the number of installs). These don't let me identify you. You can turn this off under <em>Privacy &amp; Security &rsaquo; Analytics &amp; Improvements</em>. If you use a test version through TestFlight, Apple's terms for TestFlight apply to it as well.</p>
+
+          <h3>7. This website</h3>
+          <p>When you visit lukasgeyer.com, the hosting provider GitHub, Inc. (USA) processes, through GitHub Pages, technically necessary data such as your IP address, the date and time and the page requested, in order to deliver and secure the website (Art. 6(1)(f) GDPR). GitHub may process this data in the USA; the transfer relies on the EU-U.S. Data Privacy Framework. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub's privacy statement</a>. The website uses no cookies and no analytics tools.</p>
+
+          <h3>8. Your rights</h3>
+          <p>Under the GDPR you have the right of access, rectification, erasure, restriction of processing, data portability and objection. As I store no personal data about you, I can usually only confirm that there is none. Feel free to write to the email address above.</p>
+          <p>You can also lodge a complaint with a supervisory authority. In Austria this is the <a href="https://www.dsb.gv.at" target="_blank" rel="noopener noreferrer">Austrian Data Protection Authority</a>, Barichgasse 40–42, 1030 Vienna.</p>
+
+          <h3>9. Changes</h3>
+          <p>If Huginn changes, I will update this privacy policy. The version published here always applies. See the <a href="/imprint/#en">legal notice</a> for provider details.</p>
+        </div>
+      </article>
+    </div>
+    """
+
+
 def muninn_privacy(muninn_email: str) -> str:
     return f"""
     <div class="legal">
@@ -1066,7 +1188,7 @@ def imprint(support_email: str, site_email: str) -> str:
           <p class="eyebrow">
             <span>Impressum</span>
             <span>&middot;</span>
-            <span>lukasgeyer.com &middot; Semestra &middot; Paradeiser &middot; Muninn</span>
+            <span>lukasgeyer.com &middot; Semestra &middot; Paradeiser &middot; Huginn &middot; Muninn</span>
           </p>
           <h1 class="legal-title">Impressum</h1>
           <p class="legal-subtitle">Informationen gemäß &sect;&nbsp;5 ECG und Offenlegung gemäß &sect;&nbsp;25 MedienG</p>
@@ -1085,14 +1207,14 @@ def imprint(support_email: str, site_email: str) -> str:
             <dt>Kontakt</dt>
             <dd>
               Semestra: <a href="mailto:{support_email}">{support_email}</a><br />
-              Paradeiser, Muninn &amp; Allgemein: <a href="mailto:{site_email}">{site_email}</a>
+              Paradeiser, Huginn, Muninn &amp; Allgemein: <a href="mailto:{site_email}">{site_email}</a>
             </dd>
 
             <dt>Unternehmensgegenstand</dt>
-            <dd>Entwicklung und Vertrieb von Apps für iPhone und iPad (Semestra, Paradeiser; Muninn in Entwicklung)</dd>
+            <dd>Entwicklung und Vertrieb von Apps für iPhone und iPad (Semestra, Paradeiser; Huginn und Muninn in Entwicklung)</dd>
 
             <dt>Grundlegende Richtung der Website</dt>
-            <dd>Informationen über die Apps Semestra, Paradeiser und Muninn, ihre Änderungsprotokolle, Support und rechtliche Hinweise</dd>
+            <dd>Informationen über die Apps Semestra, Paradeiser, Huginn und Muninn, ihre Änderungsprotokolle, Support und rechtliche Hinweise</dd>
           </dl>
 
           <h2>Urheberrecht</h2>
@@ -1102,7 +1224,7 @@ def imprint(support_email: str, site_email: str) -> str:
           <p>Diese Website enthält Links zu Websites Dritter. Für deren Inhalte sind ausschließlich deren Betreiber verantwortlich. Sollten mir Rechtsverletzungen auf verlinkten Seiten bekannt werden, entferne ich den Link umgehend.</p>
 
           <h2>Datenschutz</h2>
-          <p>Wie die Apps und diese Website mit Daten umgehen, steht in den jeweiligen Datenschutzerklärungen für <a href="/semestra/privacy-policy/#de">Semestra</a>, <a href="/paradeiser/privacy-policy/#de">Paradeiser</a> und <a href="/muninn/privacy/">Muninn</a>.</p>
+          <p>Wie die Apps und diese Website mit Daten umgehen, steht in den jeweiligen Datenschutzerklärungen für <a href="/semestra/privacy-policy/#de">Semestra</a>, <a href="/paradeiser/privacy-policy/#de">Paradeiser</a>, <a href="/huginn/privacy/">Huginn</a> und <a href="/muninn/privacy/">Muninn</a>.</p>
           <p class="legal-updated">Stand: 24. November 2026</p>
         </div>
       </article>
@@ -1114,7 +1236,7 @@ def imprint(support_email: str, site_email: str) -> str:
           <p class="eyebrow">
             <span>Legal Notice</span>
             <span>&middot;</span>
-            <span>lukasgeyer.com &middot; Semestra &middot; Paradeiser &middot; Muninn</span>
+            <span>lukasgeyer.com &middot; Semestra &middot; Paradeiser &middot; Huginn &middot; Muninn</span>
           </p>
           <h2 class="legal-title">Legal Notice</h2>
           <p class="legal-subtitle">Information under &sect;&nbsp;5 ECG and disclosure under &sect;&nbsp;25 MedienG (Austrian law)</p>
@@ -1133,14 +1255,14 @@ def imprint(support_email: str, site_email: str) -> str:
             <dt>Contact</dt>
             <dd>
               Semestra: <a href="mailto:{support_email}">{support_email}</a><br />
-              Paradeiser, Muninn &amp; General: <a href="mailto:{site_email}">{site_email}</a>
+              Paradeiser, Huginn, Muninn &amp; General: <a href="mailto:{site_email}">{site_email}</a>
             </dd>
 
             <dt>Business purpose</dt>
-            <dd>Development and distribution of apps for iPhone and iPad (Semestra, Paradeiser; Muninn in development)</dd>
+            <dd>Development and distribution of apps for iPhone and iPad (Semestra, Paradeiser; Huginn and Muninn in development)</dd>
 
             <dt>Purpose of this website</dt>
-            <dd>Information about the apps Semestra, Paradeiser and Muninn, their changelogs, support and legal notices</dd>
+            <dd>Information about the apps Semestra, Paradeiser, Huginn and Muninn, their changelogs, support and legal notices</dd>
           </dl>
 
           <h3>Copyright</h3>
@@ -1150,7 +1272,7 @@ def imprint(support_email: str, site_email: str) -> str:
           <p>This website contains links to third-party websites. Their operators alone are responsible for their content. If I become aware of any legal violations on linked pages, I will remove the link immediately.</p>
 
           <h3>Privacy</h3>
-          <p>How the apps and this website handle data is described in the privacy policies for <a href="/semestra/privacy-policy/#en">Semestra</a>, <a href="/paradeiser/privacy-policy/#en">Paradeiser</a> and <a href="/muninn/privacy/">Muninn</a>.</p>
+          <p>How the apps and this website handle data is described in the privacy policies for <a href="/semestra/privacy-policy/#en">Semestra</a>, <a href="/paradeiser/privacy-policy/#en">Paradeiser</a>, <a href="/huginn/privacy/#en">Huginn</a> and <a href="/muninn/privacy/">Muninn</a>.</p>
           <p class="legal-updated">Last updated: 24 November 2026</p>
         </div>
       </article>
@@ -1289,6 +1411,14 @@ def build() -> None:
         description="Datenschutzerklärung der App Paradeiser / Privacy policy of the Paradeiser app.",
     )
     write_page(
+        "huginn/privacy/index.html",
+        title=f"Huginn Privacy Policy – {site['name']}",
+        path="/huginn/privacy/",
+        app_key="huginn",
+        content_html=huginn_privacy(emails["huginn"]),
+        description="Datenschutzerklärung der App Huginn / Privacy policy of the Huginn app.",
+    )
+    write_page(
         "muninn/privacy/index.html",
         title=f"Muninn Privacy Policy – {site['name']}",
         path="/muninn/privacy/",
@@ -1323,14 +1453,14 @@ def build() -> None:
         title=f"About – {site['name']}",
         path="/about/",
         content_html=about_page(site),
-        description="About Lukas Geyer and the apps Semestra, Paradeiser and Muninn.",
+        description="About Lukas Geyer and the apps Semestra, Paradeiser, Huginn and Muninn.",
     )
     write_page(
         "imprint/index.html",
         title=f"Imprint – {site['name']}",
         path="/imprint/",
         content_html=imprint(emails["semestra"], site_email),
-        description="Impressum / Legal Notice for lukasgeyer.com and the apps Semestra, Paradeiser and Muninn.",
+        description="Impressum / Legal Notice for lukasgeyer.com and the apps Semestra, Paradeiser, Huginn and Muninn.",
     )
     write_page("404.html", title=f"Page not found – {site['name']}", path=None, content_html=NOT_FOUND_PAGE)
 

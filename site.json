@@ -2,9 +2,9 @@
   "name": "Lukas Geyer",
   "url": "https://lukasgeyer.com",
   "kicker": "Apps for Studying",
-  "tagline": "Semestra, Paradeiser and Muninn: calm, private apps for studying, built by Lukas Geyer.",
+  "tagline": "Semestra, Paradeiser, Huginn and Muninn: calm, private apps for studying, built by Lukas Geyer.",
   "headline": "Calm, private apps that help you study.",
-  "intro": "Semestra plans your study time around your lectures, Paradeiser keeps you focused in intervals, and Muninn will help you remember. No accounts, no ads, no tracking. European software, made in Graz, Austria.",
+  "intro": "Semestra plans your study time around your lectures, Paradeiser keeps you focused in intervals, Huginn will be the place to read your lecture notes, and Muninn will help you remember. No accounts, no ads, no tracking. European software, made in Graz, Austria.",
   "email": "lukas.geyer03@icloud.com",
   "links": [
     {
@@ -141,6 +141,40 @@
             "alt": "Paradeiser's statistics with the harvest basket"
           }
         ]
+      }
+    ]
+  },
+  "huginn": {
+    "name": "Huginn",
+    "subtitle": "A Calm Reader for Lecture Notes and Scripts",
+    "status": "In Development · iPhone, iPad & Mac",
+    "summary": "A PDF reader made for studying: keep each course's scripts together in a project, highlight and write on the pages, and see how much you read each day.",
+    "support_email": "lukas.geyer03@icloud.com",
+    "platforms": "iPhone · iPad · Mac",
+    "pricing": "Not decided yet",
+    "accent": {
+      "light": "#2663C9",
+      "dark": "#77B0FF"
+    },
+    "icon": "huginn-icon.png",
+    "icon_dark": "huginn-icon-dark.png",
+    "features_title": "What Huginn Does So Far",
+    "features": [
+      {
+        "title": "Projects for your courses",
+        "text": "One course is one project that holds its PDFs in the order you read them. When you finish one, Huginn suggests the next."
+      },
+      {
+        "title": "Highlight and write",
+        "text": "Highlight text in four colours, add notes, and write on the page with your finger or Apple Pencil. Your PDF file itself is never changed."
+      },
+      {
+        "title": "Find it again",
+        "text": "Search inside a PDF, jump through its contents and your named bookmarks, and export all highlights and notes of a document as text."
+      },
+      {
+        "title": "A daily page goal",
+        "text": "Set how many pages you want to read per day. Statistics show pages, reading time and your streak."
       }
     ]
   },

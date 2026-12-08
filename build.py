@@ -737,8 +737,8 @@ def privacy_policy(name: str, stand: str, updated: str, de: str, en: str) -> str
 def semestra_privacy(email: str) -> str:
     return privacy_policy(
         "Semestra",
-        stand="24. November 2026",
-        updated="24 November 2026",
+        stand="8. Dezember 2026",
+        updated="8 December 2026",
         de=f"""
           <div class="legal-summary">
             <p><strong>Kurz gesagt:</strong> Semestra braucht kein Konto, enthält keine Werbung, keine Analyse- oder Tracking-Tools und betreibt keine eigenen Server. Deine Prüfungen, dein Lernplan und dein Fortschritt bleiben auf deinem Gerät – oder, wenn du die iCloud-Synchronisierung einschaltest, in deinem eigenen iCloud-Account. Ich als Entwickler habe keinen Zugriff darauf.</p>
@@ -780,7 +780,7 @@ def semestra_privacy(email: str) -> str:
           <p>Wenn du in den iOS-Einstellungen zugestimmt hast, Analysedaten mit App-Entwicklern zu teilen, stellt Apple mir anonymisierte Absturzberichte und zusammengefasste Nutzungsstatistiken (z.&nbsp;B. Anzahl der Installationen) zur Verfügung. Daraus kann ich keine Rückschlüsse auf dich als Person ziehen. Du kannst das unter <em>Datenschutz &amp; Sicherheit &rsaquo; Analyse &amp; Verbesserungen</em> ausschalten.</p>
 
           <h2>11. Diese Website</h2>
-          <p>Beim Aufruf von lukasgeyer.com (sowie semestra.at) verarbeitet der Hosting-Anbieter GitHub, Inc. (USA) über GitHub Pages technisch notwendige Daten wie deine IP-Adresse, Datum und Uhrzeit sowie die aufgerufene Seite, um die Website auszuliefern und abzusichern (Art. 6 Abs. 1 lit. f DSGVO). GitHub kann diese Daten in den USA verarbeiten; die Übermittlung stützt sich auf das EU-US Data Privacy Framework. Näheres in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von GitHub</a>. Die Website verwendet keine Cookies und keine Analyse-Tools.</p>
+          <p>Beim Aufruf von flyingcolours.app verarbeitet der Hosting-Anbieter Cloudflare, Inc. (USA) technisch notwendige Daten wie deine IP-Adresse, Datum und Uhrzeit sowie die aufgerufene Seite, um die Website auszuliefern und abzusichern (Art. 6 Abs. 1 lit. f DSGVO). Cloudflare kann diese Daten in den USA verarbeiten; die Übermittlung stützt sich auf das EU-US Data Privacy Framework. Näheres in der <a href="https://www.cloudflare.com/de-de/privacypolicy/" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Cloudflare</a>. Die Website semestra.at liegt bei GitHub, Inc. (USA), das über GitHub Pages dieselben Daten auf derselben Grundlage verarbeitet; Näheres in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von GitHub</a>. Die Website verwendet keine Cookies und keine Analyse-Tools.</p>
 
           <h2>12. Deine Rechte</h2>
           <p>Du hast nach der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Da ich keine personenbezogenen Daten über dich speichere, kann ich dir in der Regel nur bestätigen, dass keine vorhanden sind. Schreib mir dazu gern an die oben genannte E-Mail-Adresse.</p>
@@ -830,7 +830,7 @@ def semestra_privacy(email: str) -> str:
           <p>If you agreed in iOS Settings to share analytics with app developers, Apple gives me anonymised crash reports and aggregated usage statistics (such as the number of installs). These don't let me identify you. You can turn this off under <em>Privacy &amp; Security &rsaquo; Analytics &amp; Improvements</em>.</p>
 
           <h3>11. This website</h3>
-          <p>When you visit lukasgeyer.com (as well as semestra.at), the hosting provider GitHub, Inc. (USA) processes, through GitHub Pages, technically necessary data such as your IP address, the date and time and the page requested, in order to deliver and secure the website (Art. 6(1)(f) GDPR). GitHub may process this data in the USA; the transfer relies on the EU-U.S. Data Privacy Framework. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub's privacy statement</a>. The website uses no cookies and no analytics tools.</p>
+          <p>When you visit flyingcolours.app, the hosting provider Cloudflare, Inc. (USA) processes technically necessary data such as your IP address, the date and time and the page requested, in order to deliver and secure the website (Art. 6(1)(f) GDPR). Cloudflare may process this data in the USA; the transfer relies on the EU-U.S. Data Privacy Framework. See <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare's privacy policy</a>. The website semestra.at is hosted by GitHub, Inc. (USA), which processes the same data on the same basis through GitHub Pages; see <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub's privacy statement</a>. The website uses no cookies and no analytics tools.</p>
 
           <h3>12. Your rights</h3>
           <p>Under the GDPR you have the right of access, rectification, erasure, restriction of processing, data portability and objection. Since I store no personal data about you, I can usually only confirm that there is none. Just write to the email address above.</p>
@@ -845,8 +845,8 @@ def semestra_privacy(email: str) -> str:
 def paradeiser_privacy(email: str) -> str:
     return privacy_policy(
         "Paradeiser",
-        stand="24. November 2026",
-        updated="24 November 2026",
+        stand="8. Dezember 2026",
+        updated="8 December 2026",
         de=f"""
           <div class="legal-summary">
             <p><strong>Kurz gesagt:</strong> Paradeiser braucht kein Konto, enthält keine Werbung, keine Analyse- oder Tracking-Tools und betreibt keine eigenen Server. Deine Fokus-Sitzungen, Presets, Tags, Meilensteine und Einstellungen bleiben auf deinem Gerät. Ich als Entwickler habe keinen Zugriff darauf.</p>
@@ -885,7 +885,7 @@ def paradeiser_privacy(email: str) -> str:
           <p>Wenn du in den iOS-Einstellungen zugestimmt hast, Analysedaten mit App-Entwicklern zu teilen, stellt Apple mir anonymisierte Absturzberichte und zusammengefasste Nutzungsstatistiken (z.&nbsp;B. Anzahl der Installationen) zur Verfügung. Daraus kann ich keine Rückschlüsse auf dich als Person ziehen. Du kannst das unter <em>Datenschutz &amp; Sicherheit &rsaquo; Analyse &amp; Verbesserungen</em> ausschalten.</p>
 
           <h2>10. Diese Website</h2>
-          <p>Beim Aufruf von lukasgeyer.com verarbeitet der Hosting-Anbieter GitHub, Inc. (USA) über GitHub Pages technisch notwendige Daten wie deine IP-Adresse, Datum und Uhrzeit sowie die aufgerufene Seite, um die Website auszuliefern und abzusichern (Art. 6 Abs. 1 lit. f DSGVO). GitHub kann diese Daten in den USA verarbeiten; die Übermittlung stützt sich auf das EU-US Data Privacy Framework. Näheres in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von GitHub</a>. Die Website verwendet keine Cookies und keine Analyse-Tools.</p>
+          <p>Beim Aufruf von flyingcolours.app verarbeitet der Hosting-Anbieter Cloudflare, Inc. (USA) technisch notwendige Daten wie deine IP-Adresse, Datum und Uhrzeit sowie die aufgerufene Seite, um die Website auszuliefern und abzusichern (Art. 6 Abs. 1 lit. f DSGVO). Cloudflare kann diese Daten in den USA verarbeiten; die Übermittlung stützt sich auf das EU-US Data Privacy Framework. Näheres in der <a href="https://www.cloudflare.com/de-de/privacypolicy/" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Cloudflare</a>. Die Website verwendet keine Cookies und keine Analyse-Tools.</p>
 
           <h2>11. Deine Rechte</h2>
           <p>Du hast nach der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Da ich keine personenbezogenen Daten über dich speichere, kann ich dir in der Regel nur bestätigen, dass keine vorhanden sind. Schreib mir dazu gern an die oben genannte E-Mail-Adresse.</p>
@@ -932,7 +932,7 @@ def paradeiser_privacy(email: str) -> str:
           <p>If you agreed in iOS Settings to share analytics with app developers, Apple gives me anonymised crash reports and aggregated usage statistics (such as the number of installs). These don't let me identify you. You can turn this off under <em>Privacy &amp; Security &rsaquo; Analytics &amp; Improvements</em>.</p>
 
           <h3>10. This website</h3>
-          <p>When you visit lukasgeyer.com, the hosting provider GitHub, Inc. (USA) processes, through GitHub Pages, technically necessary data such as your IP address, the date and time and the page requested, in order to deliver and secure the website (Art. 6(1)(f) GDPR). GitHub may process this data in the USA; the transfer relies on the EU-U.S. Data Privacy Framework. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub's privacy statement</a>. The website uses no cookies and no analytics tools.</p>
+          <p>When you visit flyingcolours.app, the hosting provider Cloudflare, Inc. (USA) processes technically necessary data such as your IP address, the date and time and the page requested, in order to deliver and secure the website (Art. 6(1)(f) GDPR). Cloudflare may process this data in the USA; the transfer relies on the EU-U.S. Data Privacy Framework. See <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare's privacy policy</a>. The website uses no cookies and no analytics tools.</p>
 
           <h3>11. Your rights</h3>
           <p>Under the GDPR you have the right of access, rectification, erasure, restriction of processing, data portability and objection. Since I store no personal data about you, I can usually only confirm that there is none. Just write to the email address above.</p>
@@ -947,8 +947,8 @@ def paradeiser_privacy(email: str) -> str:
 def huginn_privacy(email: str) -> str:
     return privacy_policy(
         "Huginn",
-        stand="3. Dezember 2026",
-        updated="3 December 2026",
+        stand="8. Dezember 2026",
+        updated="8 December 2026",
         de=f"""
           <div class="legal-summary">
             <p><strong>Kurz gesagt:</strong> Huginn braucht kein Konto, enthält keine Werbung, keine Analyse- oder Tracking-Tools und betreibt keine eigenen Server. Deine PDFs, Markierungen, Notizen, deine Handschrift und dein Leseverlauf liegen auf deinem Gerät und, wenn du die Synchronisierung eingeschaltet lässt, in deiner eigenen iCloud. Ich als Entwickler habe keinen Zugriff darauf.</p>
@@ -980,7 +980,7 @@ def huginn_privacy(email: str) -> str:
           <p>Wenn du in den iOS-Einstellungen zugestimmt hast, Analysedaten mit App-Entwicklern zu teilen, stellt Apple mir anonymisierte Absturzberichte und zusammengefasste Nutzungsstatistiken (z.&nbsp;B. Anzahl der Installationen) zur Verfügung. Daraus kann ich keine Rückschlüsse auf dich als Person ziehen. Du kannst das unter <em>Datenschutz &amp; Sicherheit &rsaquo; Analyse &amp; Verbesserungen</em> ausschalten. Wenn du eine Testversion über TestFlight nutzt, gelten dafür zusätzlich die Bedingungen von Apple für TestFlight.</p>
 
           <h2>7. Diese Website</h2>
-          <p>Beim Aufruf von lukasgeyer.com verarbeitet der Hosting-Anbieter GitHub, Inc. (USA) über GitHub Pages technisch notwendige Daten wie deine IP-Adresse, Datum und Uhrzeit sowie die aufgerufene Seite, um die Website auszuliefern und abzusichern (Art. 6 Abs. 1 lit. f DSGVO). GitHub kann diese Daten in den USA verarbeiten; die Übermittlung stützt sich auf das EU-US Data Privacy Framework. Näheres in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von GitHub</a>. Die Website verwendet keine Cookies und keine Analyse-Tools.</p>
+          <p>Beim Aufruf von flyingcolours.app verarbeitet der Hosting-Anbieter Cloudflare, Inc. (USA) technisch notwendige Daten wie deine IP-Adresse, Datum und Uhrzeit sowie die aufgerufene Seite, um die Website auszuliefern und abzusichern (Art. 6 Abs. 1 lit. f DSGVO). Cloudflare kann diese Daten in den USA verarbeiten; die Übermittlung stützt sich auf das EU-US Data Privacy Framework. Näheres in der <a href="https://www.cloudflare.com/de-de/privacypolicy/" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Cloudflare</a>. Die Website verwendet keine Cookies und keine Analyse-Tools.</p>
 
           <h2>8. Deine Rechte</h2>
           <p>Du hast nach der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Da ich keine personenbezogenen Daten über dich speichere, kann ich dir in der Regel nur bestätigen, dass keine vorhanden sind. Schreib mir dazu gern an die oben genannte E-Mail-Adresse.</p>
@@ -1020,7 +1020,7 @@ def huginn_privacy(email: str) -> str:
           <p>If you agreed in iOS Settings to share analytics with app developers, Apple gives me anonymised crash reports and aggregated usage statistics (such as the number of installs). These don't let me identify you. You can turn this off under <em>Privacy &amp; Security &rsaquo; Analytics &amp; Improvements</em>. If you use a test version through TestFlight, Apple's terms for TestFlight apply to it as well.</p>
 
           <h3>7. This website</h3>
-          <p>When you visit lukasgeyer.com, the hosting provider GitHub, Inc. (USA) processes, through GitHub Pages, technically necessary data such as your IP address, the date and time and the page requested, in order to deliver and secure the website (Art. 6(1)(f) GDPR). GitHub may process this data in the USA; the transfer relies on the EU-U.S. Data Privacy Framework. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub's privacy statement</a>. The website uses no cookies and no analytics tools.</p>
+          <p>When you visit flyingcolours.app, the hosting provider Cloudflare, Inc. (USA) processes technically necessary data such as your IP address, the date and time and the page requested, in order to deliver and secure the website (Art. 6(1)(f) GDPR). Cloudflare may process this data in the USA; the transfer relies on the EU-U.S. Data Privacy Framework. See <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare's privacy policy</a>. The website uses no cookies and no analytics tools.</p>
 
           <h3>8. Your rights</h3>
           <p>Under the GDPR you have the right of access, rectification, erasure, restriction of processing, data portability and objection. As I store no personal data about you, I can usually only confirm that there is none. Feel free to write to the email address above.</p>
@@ -1035,8 +1035,8 @@ def huginn_privacy(email: str) -> str:
 def muninn_privacy(email: str) -> str:
     return privacy_policy(
         "Muninn",
-        stand="25. November 2026",
-        updated="25 November 2026",
+        stand="8. Dezember 2026",
+        updated="8 December 2026",
         de=f"""
           <div class="legal-summary">
             <p><strong>Kurz gesagt:</strong> Muninn braucht kein Konto, enthält keine Werbung, keine Analyse- oder Tracking-Tools und betreibt derzeit keine eigenen Server. Deine Stapel, Karten, Bilder und dein Lernverlauf bleiben auf deinem Gerät. Ich als Entwickler habe keinen Zugriff darauf.</p>
@@ -1067,7 +1067,7 @@ def muninn_privacy(email: str) -> str:
           <p>Wenn du in den iOS-Einstellungen zugestimmt hast, Analysedaten mit App-Entwicklern zu teilen, stellt Apple mir anonymisierte Absturzberichte und zusammengefasste Nutzungsstatistiken (z.&nbsp;B. Anzahl der Installationen) zur Verfügung. Daraus kann ich keine Rückschlüsse auf dich als Person ziehen. Du kannst das unter <em>Datenschutz &amp; Sicherheit &rsaquo; Analyse &amp; Verbesserungen</em> ausschalten. Wenn du eine Testversion über TestFlight nutzt, gelten dafür zusätzlich die Bedingungen von Apple für TestFlight.</p>
 
           <h2>7. Diese Website</h2>
-          <p>Beim Aufruf von lukasgeyer.com verarbeitet der Hosting-Anbieter GitHub, Inc. (USA) über GitHub Pages technisch notwendige Daten wie deine IP-Adresse, Datum und Uhrzeit sowie die aufgerufene Seite, um die Website auszuliefern und abzusichern (Art. 6 Abs. 1 lit. f DSGVO). GitHub kann diese Daten in den USA verarbeiten; die Übermittlung stützt sich auf das EU-US Data Privacy Framework. Näheres in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von GitHub</a>. Die Website verwendet keine Cookies und keine Analyse-Tools.</p>
+          <p>Beim Aufruf von flyingcolours.app verarbeitet der Hosting-Anbieter Cloudflare, Inc. (USA) technisch notwendige Daten wie deine IP-Adresse, Datum und Uhrzeit sowie die aufgerufene Seite, um die Website auszuliefern und abzusichern (Art. 6 Abs. 1 lit. f DSGVO). Cloudflare kann diese Daten in den USA verarbeiten; die Übermittlung stützt sich auf das EU-US Data Privacy Framework. Näheres in der <a href="https://www.cloudflare.com/de-de/privacypolicy/" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Cloudflare</a>. Die Website verwendet keine Cookies und keine Analyse-Tools.</p>
 
           <h2>8. Deine Rechte</h2>
           <p>Du hast nach der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Da ich keine personenbezogenen Daten über dich speichere, kann ich dir in der Regel nur bestätigen, dass keine vorhanden sind. Schreib mir dazu gern an die oben genannte E-Mail-Adresse.</p>
@@ -1106,7 +1106,7 @@ def muninn_privacy(email: str) -> str:
           <p>If you agreed in iOS Settings to share analytics with app developers, Apple gives me anonymised crash reports and aggregated usage statistics (such as the number of installs). These don't let me identify you. You can turn this off under <em>Privacy &amp; Security &rsaquo; Analytics &amp; Improvements</em>. If you use a test version through TestFlight, Apple's terms for TestFlight apply to it as well.</p>
 
           <h3>7. This website</h3>
-          <p>When you visit lukasgeyer.com, the hosting provider GitHub, Inc. (USA) processes, through GitHub Pages, technically necessary data such as your IP address, the date and time and the page requested, in order to deliver and secure the website (Art. 6(1)(f) GDPR). GitHub may process this data in the USA; the transfer relies on the EU-U.S. Data Privacy Framework. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub's privacy statement</a>. The website uses no cookies and no analytics tools.</p>
+          <p>When you visit flyingcolours.app, the hosting provider Cloudflare, Inc. (USA) processes technically necessary data such as your IP address, the date and time and the page requested, in order to deliver and secure the website (Art. 6(1)(f) GDPR). Cloudflare may process this data in the USA; the transfer relies on the EU-U.S. Data Privacy Framework. See <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare's privacy policy</a>. The website uses no cookies and no analytics tools.</p>
 
           <h3>8. Your rights</h3>
           <p>Under the GDPR you have the right of access, rectification, erasure, restriction of processing, data portability and objection. As I store no personal data about you, I can usually only confirm that there is none. Feel free to write to the email address above.</p>
@@ -1130,7 +1130,7 @@ def imprint(support_email: str, site_email: str) -> str:
     return legal_page(
         "/", "Home",
         de=legal_article(
-            "de", ["Impressum", "lukasgeyer.com &middot; Semestra &middot; Paradeiser &middot; Huginn &middot; Muninn"], "Impressum",
+            "de", ["Impressum", "flyingcolours.app &middot; Semestra &middot; Paradeiser &middot; Huginn &middot; Muninn"], "Impressum",
             subtitle="Informationen gemäß &sect;&nbsp;5 ECG und Offenlegung gemäß &sect;&nbsp;25 MedienG",
             body=f"""
           <dl class="legal-dl">
@@ -1168,7 +1168,7 @@ def imprint(support_email: str, site_email: str) -> str:
 """,
         ),
         en=legal_article(
-            "en", ["Legal Notice", "lukasgeyer.com &middot; Semestra &middot; Paradeiser &middot; Huginn &middot; Muninn"], "Legal Notice",
+            "en", ["Legal Notice", "flyingcolours.app &middot; Semestra &middot; Paradeiser &middot; Huginn &middot; Muninn"], "Legal Notice",
             subtitle="Information under &sect;&nbsp;5 ECG and disclosure under &sect;&nbsp;25 MedienG (Austrian law)",
             body=f"""
           <dl class="legal-dl">
@@ -1351,7 +1351,7 @@ def build() -> None:
         title=f"Imprint – {site['name']}",
         path="/imprint/",
         content_html=imprint(emails["semestra"], site_email),
-        description="Impressum / Legal Notice for lukasgeyer.com and the apps Semestra, Paradeiser, Huginn and Muninn.",
+        description="Impressum / Legal Notice for flyingcolours.app and the apps Semestra, Paradeiser, Huginn and Muninn.",
     )
     write_page("404.html", title=f"Page not found – {site['name']}", path=None, content_html=NOT_FOUND_PAGE)
 

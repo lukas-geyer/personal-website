@@ -1,0 +1,13 @@
+// Publishes dist/ (made by build.py) to Cloudflare as static pages at flyingcolours.app.
+// Run `python3 build.py && npx wrangler deploy` on purpose only: it changes the live site.
+{
+  "name": "flying-colours",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "flyingcolours.app", "custom_domain": true }
+  ]
+}

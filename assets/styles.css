@@ -332,6 +332,7 @@ a { color: var(--accent); text-decoration: none; }
 }
 .hero-actions .more { display: inline-flex; align-items: center; min-height: 44px; }
 .hero-status { margin-top: 16px; }
+.hero-version { margin-top: 16px; font-size: 14px; font-weight: 500; opacity: 0.6; }
 /* Where an app is not out yet, its status stands where the button would. */
 .hero-actions .chip { min-height: 36px; padding-inline: 16px; font-size: 15px; }
 

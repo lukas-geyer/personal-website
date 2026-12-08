@@ -357,7 +357,6 @@ def page_layout(
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/styles.css{asset_version}" />
-  <link rel="alternate" type="application/rss+xml" title="{name} RSS" href="/rss.xml" />
   <script src="/site.js{asset_version}" defer></script>
 </head>
 <body{body_class}>
@@ -445,7 +444,7 @@ def home_page(site: dict, updates: dict[str, list[dict]]) -> str:
         {hand}
         <h1 class="display">{html.escape(site['headline'])}</h1>
         <p class="lead">{html.escape(site['intro'])}</p>
-        <p class="hero-actions"><a class="button button--here" href="#day">See how a day goes</a><a class="button button--here button--quiet" href="#updates">Latest updates</a></p>
+        <p class="hero-actions"><a class="button button--here" href="#day">See how a day goes</a></p>
       </div>
     </section>
 
@@ -485,12 +484,6 @@ def home_page(site: dict, updates: dict[str, list[dict]]) -> str:
       </div>
     </section>
 
-    <section class="section wrap" id="updates" aria-labelledby="updates-title">
-      <h2 class="headline headline--small" id="updates-title" data-reveal>Latest Updates</h2>
-      <ul class="updates" data-reveal>
-        {update_rows}
-      </ul>
-    </section>
     """
 
 
@@ -564,16 +557,23 @@ def app_page(site: dict, key: str, updates: list[dict]) -> str:
     name = html.escape(app["name"])
     support = html.escape(app.get("support_email", site["email"]).strip())
     status = chip(app.get("status", ""))
+    # No changelog on the page (Lukas, 8 Dec 2026): one quiet line says which version is current
+    # and when the app was last updated, taken from the newest entry in content/<app>/.
+    note = ""
+    if updates:
+        newest = updates[0]
+        when = newest["date"].strftime("%B %Y")
+        if app.get("app_store_url"):
+            note = f'<p class="hero-version">Version {html.escape(newest["version"])} · updated {when}</p>'
+        else:
+            note = f'<p class="hero-version">Last updated {when}</p>'
     if app.get("app_store_url"):
         actions = (
             f'<a class="button" {link_attrs(app["app_store_url"])}>View on the App Store</a>'
-            f'<a class="more more--down" href="#changelog">Changelog</a>'
         )
-        note = ""  # the App Store button already says it (Lukas, 8 Dec 2026)
     else:
         # Not on the App Store: the status takes the place of a button.
-        actions = f'{status}<a class="more more--down" href="#changelog">Changelog</a>'
-        note = ""
+        actions = status
     return f"""
     <section class="hero hero--app">
       <div class="wrap">
@@ -600,7 +600,6 @@ def app_page(site: dict, key: str, updates: list[dict]) -> str:
         <div><dt>Support</dt><dd><a href="mailto:{support}">{support}</a></dd></div>
       </dl>
     </section>
-    {changelog_section(updates)}
     """
 
 
@@ -664,7 +663,6 @@ def about_page(site: dict) -> str:
           <li><a class="more more--out" {link_attrs(sem['app_store_url'])}>Semestra on the App Store</a></li>
           {paradeiser_store_item}
           {github_item}
-          <li><a class="more" href="/rss.xml">RSS Feed</a></li>
           <li><a class="more" href="/imprint/">Imprint</a></li>
         </ul>
       </section>
@@ -1155,7 +1153,7 @@ def imprint(support_email: str, site_email: str) -> str:
             <dd>Entwicklung und Vertrieb von Apps für iPhone und iPad (Semestra, Paradeiser; Huginn und Muninn in Entwicklung)</dd>
 
             <dt>Grundlegende Richtung der Website</dt>
-            <dd>Informationen über die Apps Semestra, Paradeiser, Huginn und Muninn, ihre Änderungsprotokolle, Support und rechtliche Hinweise</dd>
+            <dd>Informationen über die Apps Semestra, Paradeiser, Huginn und Muninn, Support und rechtliche Hinweise</dd>
           </dl>
 
           <h2>Urheberrecht</h2>
@@ -1193,7 +1191,7 @@ def imprint(support_email: str, site_email: str) -> str:
             <dd>Development and distribution of apps for iPhone and iPad (Semestra, Paradeiser; Huginn and Muninn in development)</dd>
 
             <dt>Purpose of this website</dt>
-            <dd>Information about the apps Semestra, Paradeiser, Huginn and Muninn, their changelogs, support and legal notices</dd>
+            <dd>Information about the apps Semestra, Paradeiser, Huginn and Muninn, support and legal notices</dd>
           </dl>
 
           <h3>Copyright</h3>
@@ -1358,7 +1356,7 @@ def build() -> None:
     write_page("404.html", title=f"Page not found – {site['name']}", path=None, content_html=NOT_FOUND_PAGE)
 
     # 5. RSS feed, sitemap and robots.txt
-    (DIST / "rss.xml").write_text(rss_feed(site, updates), encoding="utf-8")
+    # No feed since the changelogs left the pages (8 Dec 2026); rss_feed() is kept for a return.
     (DIST / "sitemap.xml").write_text(sitemap(site_url, updates), encoding="utf-8")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site_url}/sitemap.xml\n", encoding="utf-8")
 

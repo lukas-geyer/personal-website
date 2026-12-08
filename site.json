@@ -8,12 +8,7 @@
   "headline": "Your study day, sorted.",
   "intro": "One app plans it, one keeps you at it, one is where you read, and one makes it stick. No accounts, no ads, no tracking. European software, made in Graz, Austria.",
   "email": "hello@flyingcolours.app",
-  "links": [
-    {
-      "label": "RSS",
-      "url": "/rss.xml"
-    }
-  ],
+  "links": [],
   "semestra": {
     "name": "Semestra",
     "subtitle": "Study Planner for iPhone & iPad",
@@ -69,7 +64,7 @@
       },
       {
         "title": "Week view, widgets and Plus",
-        "text": "A guided setup, a week view, registration deadlines, Home Screen widgets, Semestra Plus and the link with Paradeiser. See the changelog below.",
+        "text": "A guided setup, a week view, registration deadlines, Home Screen widgets, Semestra Plus and the link with Paradeiser.",
         "shots": [
           {
             "file": "semestra-02-week.jpg",

@@ -1,16 +1,14 @@
 {
-  "name": "Lukas Geyer",
+  "name": "Flying Colours",
   "url": "https://lukasgeyer.com",
   "kicker": "Apps for Studying",
-  "tagline": "Semestra, Paradeiser, Huginn and Muninn: calm, private apps for studying, built by Lukas Geyer.",
-  "headline": "Calm, private apps that help you study.",
-  "intro": "Semestra plans your study time around your lectures, Paradeiser keeps you focused in intervals, Huginn will be the place to read your lecture notes, and Muninn will help you remember. No accounts, no ads, no tracking. European software, made in Graz, Austria.",
+  "hand": "four small apps, made in Graz",
+  "footer_hand": "European software, made in Graz, Austria",
+  "tagline": "Semestra, Paradeiser, Huginn and Muninn: calm, private apps for studying, made in Graz.",
+  "headline": "Your study day, sorted.",
+  "intro": "One app plans it, one keeps you at it, one is where you read, and one makes it stick. No accounts, no ads, no tracking. European software, made in Graz, Austria.",
   "email": "lukas.geyer03@icloud.com",
   "links": [
-    {
-      "label": "GitHub",
-      "url": "https://github.com/lukas-geyer"
-    },
     {
       "label": "RSS",
       "url": "/rss.xml"
@@ -20,6 +18,12 @@
     "name": "Semestra",
     "subtitle": "Study Planner for iPhone & iPad",
     "summary": "Semestra turns your university timetable into a study plan: it finds the free time between your lectures, spreads the study time for each exam until exam day, and adjusts by itself when something moves.",
+    "day": {
+      "when": "Sunday evening",
+      "verb": "Plan the week",
+      "text": "Semestra finds the free time between your lectures and spreads the study time for each exam until exam day.",
+      "note": "hands today’s block to…"
+    },
     "app_store_url": "https://apps.apple.com/app/id6823776092",
     "support_email": "hallo@semestra.at",
     "platforms": "iPhone · iPad",
@@ -85,6 +89,12 @@
     "status": "On the App Store · v1.0",
     "app_store_url": "https://apps.apple.com/app/id6838375504",
     "summary": "Paradeiser is a calm interval timer for focused study and work: set your focus blocks and breaks, follow along on the Lock Screen, and grow a tomato for every round you finish.",
+    "day": {
+      "when": "Monday, 9:00",
+      "verb": "Sit down and focus",
+      "text": "Paradeiser times the block in intervals with real breaks. What you study there counts as studied in your plan.",
+      "note": "then open the script in…"
+    },
     "support_email": "lukas.geyer03@icloud.com",
     "platforms": "iPhone · iPad",
     "pricing": "Free · Optional Paradeiser Plus",
@@ -149,6 +159,12 @@
     "subtitle": "A Calm Reader for Lecture Notes and Scripts",
     "status": "In Development · iPhone, iPad & Mac",
     "summary": "A PDF reader made for studying: keep each course's scripts together in a project, highlight and write on the pages, and see how much you read each day.",
+    "day": {
+      "when": "Monday, 9:05",
+      "verb": "Read the script",
+      "text": "Huginn keeps each course's scripts together. Highlight and write on the pages as you read.",
+      "note": "and to make it stick…"
+    },
     "support_email": "lukas.geyer03@icloud.com",
     "platforms": "iPhone · iPad · Mac",
     "pricing": "Free",
@@ -187,6 +203,12 @@
     "subtitle": "Spaced-Repetition Flashcards Built on Rust & FSRS-7",
     "status": "In Development · Phase 2 (iPhone & Mac)",
     "summary": "A spaced-repetition flashcard app as capable as Anki without being a clone of it: one shared Rust core with an FSRS-7 scheduler and lossless Anki deck import, wrapped in fast native apps starting with iOS and macOS.",
+    "day": {
+      "when": "Every day after",
+      "verb": "Remember it",
+      "text": "Muninn will bring each flashcard back just before you would forget it.",
+      "note": ""
+    },
     "support_email": "lukas.geyer03@icloud.com",
     "platforms": "iOS · macOS first · Android and desktop planned",
     "pricing": "Free on every platform · Optional Plus tier",

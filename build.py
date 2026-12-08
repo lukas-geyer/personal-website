@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Zero-dependency static site generator for lukasgeyer.com: the start page, one page per app
+Zero-dependency static site generator for the study apps' website: the start page, one page per app
 (Semestra, Paradeiser, Huginn, Muninn) with its changelog, the privacy policies, the imprint and the feeds.
 Usage: python3 build.py
 """
@@ -322,7 +322,7 @@ def page_layout(
 
     def nav_link(key: str) -> str:
         current = ' aria-current="page"' if app_key == key else ""
-        return f'<a href="/{key}/"{current}>{html.escape(site[key]["name"])}</a>'
+        return f'<a class="app-{key}" href="/{key}/"{current}>{html.escape(site[key]["name"])}</a>'
 
     def footer_list(label: str, links: list[tuple[str, str]]) -> str:
         items = "".join(f"<li><a {link_attrs(url)}>{html.escape(text)}</a></li>" for text, url in links)
@@ -351,10 +351,11 @@ def page_layout(
   <meta http-equiv="Content-Security-Policy" content="{CONTENT_SECURITY_POLICY}" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)" />
   <title>{title_attr}</title>
   {chr(10).join('  ' + tag for tag in head_meta).strip()}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/styles.css{asset_version}" />
   <link rel="alternate" type="application/rss+xml" title="{name} RSS" href="/rss.xml" />
   <script src="/site.js{asset_version}" defer></script>
@@ -379,7 +380,7 @@ def page_layout(
       <nav class="footer-cols" aria-label="Footer">
         {footer}
       </nav>
-      <p class="footer-note">&copy; {datetime.date.today().year} {name}</p>
+      <p class="footer-note"><span>&copy; {datetime.date.today().year} {name}</span><span class="hand">{html.escape(site.get('footer_hand', ''))}</span></p>
     </div>
   </footer>
 </body>
@@ -389,28 +390,40 @@ def page_layout(
 
 # ---------------------------------------------------------------- Start page
 
-def home_tile(site: dict, key: str, first: bool) -> str:
-    """One app on the start page: icon, name, one line, its status and the way into its page."""
-    app = site[key]
-    name = html.escape(app["name"])
-    shot = app.get("tile_shot")
-    store = (
-        f'<a class="more more--out" {link_attrs(app["app_store_url"])}>View on the App Store</a>'
-        if app.get("app_store_url")
-        else ""
+def store_badge(app: dict) -> str:
+    """Apple's "Download on the App Store" badge, linked to the app's page in the store. The artwork
+    is Apple's own file (assets/img/app-store-badge.svg) and is shown unaltered."""
+    return (
+        f'<a class="badge" {link_attrs(app["app_store_url"])}>'
+        f'<img src="/img/app-store-badge.svg" width="132" height="44" '
+        f'alt="Download {html.escape(app["name"])} on the App Store" /></a>'
     )
-    visual = f'<div class="tile-visual">{device(shot, lazy=not first)}</div>' if shot else ""
-    cls = "tile" + (" tile--wide" if first else "") + ("" if shot else " tile--plain")
-    return f"""<article class="{cls} app-{key}" data-reveal>
-  <div class="tile-text">
-    {app_icon(key, app, 72, transition=True)}
-    <h2 class="tile-name">{name}</h2>
-    <p class="tile-line">{html.escape(app['subtitle'])}</p>
-    <p>{chip(app.get('status', ''))}</p>
-    <p class="tile-links"><a class="more tile-link" href="/{key}/">More about {name}</a>{store}</p>
-  </div>
-  {visual}
-</article>"""
+
+
+def day_step(site: dict, key: str) -> str:
+    """One step of the study day on the start page: when it happens, the app's card, and a
+    handwritten note where the next app takes over. The words come from the app's "day" in site.json."""
+    app = site[key]
+    day = app.get("day") or {}
+    for field in ("when", "verb", "text"):
+        if not day.get(field):
+            raise SystemExit(f'site.json: {key} needs "day": {{"when", "verb", "text"}} for the start page')
+    name = html.escape(app["name"])
+    live = is_live(app.get("status", ""))
+    status = chip("On the App Store" if live else "In development")
+    badge = store_badge(app) if app.get("app_store_url") else ""
+    note = f'<p class="day-note hand">&#8627; {html.escape(day["note"])}</p>' if day.get("note") else ""
+    return f"""<li class="day-step app-{key}" data-reveal>
+  <p class="day-when">{html.escape(day['when'])}</p>
+  <article class="day-card">
+    <div class="day-top">{app_icon(key, app, 84, transition=True)}{status}</div>
+    <h3 class="day-verb">{html.escape(day['verb'])}</h3>
+    <p class="day-text">{html.escape(day['text'])}</p>
+    <p class="day-links"><a class="more day-link" href="/{key}/">{name}</a></p>
+    {badge}
+  </article>
+  {note}
+</li>"""
 
 
 def home_page(site: dict, updates: dict[str, list[dict]]) -> str:
@@ -423,37 +436,54 @@ def home_page(site: dict, updates: dict[str, list[dict]]) -> str:
         for u in newest_first(site, updates)[:5]
     )
     sem, par = site["semestra"], site["paradeiser"]
+    hand = f'<p class="hand hero-hand">{html.escape(site["hand"])}</p>' if site.get("hand") else ""
     return f"""
     <section class="hero hero--home">
       <div class="wrap">
-        <p class="eyebrow">{html.escape(site['kicker'])}</p>
+        {hand}
         <h1 class="display">{html.escape(site['headline'])}</h1>
         <p class="lead">{html.escape(site['intro'])}</p>
+        <p class="hero-actions"><a class="button button--here" href="#day">See how a day goes</a><a class="button button--here button--quiet" href="#updates">Latest updates</a></p>
       </div>
     </section>
 
-    <section class="wrap tiles" aria-label="The apps">
-      {''.join(home_tile(site, key, first=i == 0) for i, key in enumerate(APP_KEYS))}
+    <section class="wrap" id="day" aria-labelledby="day-title">
+      <h2 class="sr-only" id="day-title">A study day with the four apps</h2>
+      <ol class="day">
+        {''.join(day_step(site, key) for key in APP_KEYS)}
+      </ol>
     </section>
 
-    <section class="section wrap together" aria-labelledby="together-title" data-reveal>
-      <div class="together-marks" aria-hidden="true">{app_icon('semestra', sem, 72)}<span class="together-plus">+</span>{app_icon('paradeiser', par, 72)}</div>
-      <p class="eyebrow">Better Together</p>
-      <h2 class="headline" id="together-title"><span class="phrase">Semestra plans the block.</span> <span class="phrase">Paradeiser times it.</span></h2>
-      <p class="lead">When a study block is coming up in Semestra, Paradeiser suggests focus and break times that fit it. What you study there counts as studied in your plan. The two apps only talk to each other on your device.</p>
+    <section class="section wrap panels" aria-label="How the apps keep up with you">
+      <article class="panel app-semestra" data-reveal>
+        <div class="panel-text">
+          <p class="eyebrow">{html.escape(sem['name'])}</p>
+          <h2 class="panel-title">The plan moves when your week does.</h2>
+          <p>When a lecture or an exam moves, the plan adjusts by itself. Finish, move or skip a block and it recalculates.</p>
+        </div>
+        <div class="panel-visual">{device(sem['tile_shot'])}</div>
+      </article>
+      <article class="panel app-paradeiser" data-reveal>
+        <div class="panel-text">
+          <p class="eyebrow">Better Together</p>
+          <h2 class="panel-title"><span class="phrase">Semestra plans the block.</span> <span class="phrase">Paradeiser times it.</span></h2>
+          <p>When a study block is coming up in Semestra, Paradeiser suggests focus and break times that fit it. The two apps only talk to each other on your device.</p>
+        </div>
+        <div class="panel-visual">{device(par['tile_shot'])}</div>
+      </article>
     </section>
 
     <section class="section wrap" aria-labelledby="principles-title">
       <h2 class="sr-only" id="principles-title">Principles</h2>
       <div class="feature-grid feature-grid--4">
-        <div class="feature" data-reveal><h3>No account</h3><p>Open the app and start. There is nothing to sign up for.</p></div>
-        <div class="feature" data-reveal><h3>No ads, no tracking</h3><p>No analytics tools and no advertising, in any of the apps.</p></div>
-        <div class="feature" data-reveal><h3>On your device</h3><p>Your data stays on your iPhone, or in your own iCloud if you turn sync on.</p></div>
-        <div class="feature" data-reveal><h3>German and English</h3><p>Made in Graz, for students in Austria, Germany and Switzerland.</p></div>
+        <div class="feature feature--rule app-semestra" data-reveal><h3>No account</h3><p>Open the app and start. There is nothing to sign up for.</p></div>
+        <div class="feature feature--rule app-paradeiser" data-reveal><h3>No ads, no tracking</h3><p>No analytics tools and no advertising, in any of the apps.</p></div>
+        <div class="feature feature--rule app-huginn" data-reveal><h3>On your device</h3><p>Your data stays on your iPhone, or in your own iCloud if you turn sync on.</p></div>
+        <div class="feature feature--rule app-muninn" data-reveal><h3>German and English</h3><p>Made in Graz, for students in Austria, Germany and Switzerland.</p></div>
       </div>
     </section>
 
-    <section class="section wrap" aria-labelledby="updates-title">
+    <section class="section wrap" id="updates" aria-labelledby="updates-title">
       <h2 class="headline headline--small" id="updates-title" data-reveal>Latest Updates</h2>
       <ul class="updates" data-reveal>
         {update_rows}
@@ -598,7 +628,7 @@ def about_page(site: dict) -> str:
     <section class="hero hero--page">
       <div class="wrap">
         <p class="eyebrow">About</p>
-        <h1 class="display">Hello, I'm Lukas.</h1>
+        <h1 class="display">Made by a student, for students.</h1>
       </div>
     </section>
 
@@ -1314,7 +1344,7 @@ def build() -> None:
         title=f"About – {site['name']}",
         path="/about/",
         content_html=about_page(site),
-        description="About Lukas Geyer and the apps Semestra, Paradeiser, Huginn and Muninn.",
+        description="About the apps Semestra, Paradeiser, Huginn and Muninn, and who makes them.",
     )
     write_page(
         "imprint/index.html",

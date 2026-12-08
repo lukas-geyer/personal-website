@@ -1,50 +1,65 @@
 /*
-  lukasgeyer.com
+  The study apps' website (Flying Colours)
 
-  DESIGN NOTE
+  DESIGN NOTE: "Study day" (chosen by Lukas, 8 December 2026)
 
-  Type      The system typeface (San Francisco on Apple devices). Six sizes, no more:
-              display   44 to 80 px   600   line 1.05   tracking -0.022em   (one per page, the h1)
-              headline  30 to 48 px   600   line 1.08   tracking -0.018em   (section titles)
-              title     24 to 32 px   600   line 1.15   tracking -0.012em   (features, releases)
-              lead      19 to 24 px   400   line 1.4                        (one paragraph under a title)
+  Idea      Light and friendly. The start page tells one study day in four steps, one per app, and
+            handwritten notes show how each app hands over to the next.
+
+  Type      Schibsted Grotesk (variable, in fonts/, SIL Open Font License) for everything, and Caveat
+            Bold for the few handwritten notes (class .hand). Both are served from this site: no
+            third-party font service. Six sizes, no more:
+              display   44 to 104 px  800   line 1.0    tracking -0.045em  (one per page, the h1)
+              headline  30 to 48 px   800   line 1.08   tracking -0.035em  (section titles)
+              title     24 to 32 px   800   line 1.15   tracking -0.03em   (features, releases)
+              lead      19 to 22 px   400   line 1.5                       (one paragraph under a title)
               body      17 px         400   line 1.5
               small     14 px, and 12 px in the footer
-            Big type is set tight, body type is left to the system.
 
-  Colour    Neutral: white, one light grey surface, near-black text; in the dark the same in reverse
-            (black, one dark grey surface, near-white text). The page follows the system setting.
+  Colour    White page, near-black text; in the dark the reverse. The page follows the system setting.
             One accent per app, from site.json: build.py writes them at the end of this file as
-            .app-<name> { --accent; --on-accent }. Without an app, the accent is the text colour,
-            so the start page, About and the imprint stay black, white and grey. On the start
-            page an app's accent is only the tint of its tile.
-            Green appears only in the "On the App Store" chip.
-            Every pair of text and background meets WCAG AA (4.5:1). Semestra's teal is the
-            tightest: it passes on white, so accent-coloured text never sits on a tint.
+            .app-<name> { --accent; --on-accent }. Without an app, the accent is the text colour.
+            An app's card, panel and navigation pill are tinted with its accent (--tint of it over
+            the page colour). Accent-coloured small text sits only on the page colour or on white
+            pills, never on a tint: Semestra's teal passes WCAG AA on white and not on its own tint.
 
   Space     Steps of 4 px: 4, 8, 12, 16, 24, 32, 48, 64, 96. Sections are 72 to 136 px apart.
-            Content is at most 1080 px wide, reading text at most 680 px.
-            Corners: 28 px on tiles and panels, full pills on buttons and chips.
-            Hairlines separate; nothing has a drop shadow.
+            Content is at most 1180 px wide, reading text at most 680 px.
+            Corners: 32 px on cards and panels, full pills on buttons, chips and navigation.
 
   Widths    Up to 639 px: one column (phone).
             640 px and up: two columns where it helps (tablet).
-            900 px and up: the full layout (desktop).
+            1040 px and up: the day in four columns (desktop).
 
   Motion    Content settles in as it is scrolled into view (site.js adds and removes .pre),
-            tiles and buttons answer the pointer, pages cross-fade into each other.
+            cards and buttons answer the pointer, pages cross-fade into each other.
             All of it is off under prefers-reduced-motion.
 */
 
 /* ------------------------------------------------------------ Tokens */
 
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("/fonts/schibsted-grotesk.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Caveat";
+  src: url("/fonts/caveat-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light dark;
 
   --bg: #ffffff;
-  --surface: #f5f5f7;
-  --text: #1d1d1f;
-  --text-2: #68686d;
+  --surface: #f5f5f3;
+  --text: #17181c;
+  --text-2: #5c5e66;
   --hairline: #d2d2d7;
   --nav-bg: rgba(255, 255, 255, 0.72);
   --nav-line: rgba(0, 0, 0, 0.1);
@@ -52,24 +67,27 @@
   --chip-text: #48484a;
   --live-bg: rgba(52, 199, 89, 0.18);
   --live-text: #0b5c26;
-  --bezel: #1d1d1f;
+  --bezel: #17181c;
   --bezel-line: transparent;
-  --tint: 8%;
+  --tint: 9%;
   --tint-base: #ffffff;
 
   --accent: var(--text);
   --on-accent: var(--bg);
 
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui,
-    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --hand-ink: #b21826;
+
+  --font: "Schibsted Grotesk", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --hand: "Caveat", "Bradley Hand", "Segoe Print", cursive;
   --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
 
   --gutter: 20px;
-  --wrap: 1080px;
+  --wrap: 1180px;
   --measure: 680px;
   --section: clamp(72px, 11vw, 136px);
-  --radius: 28px;
-  --nav-height: 52px;
+  --radius: 32px;
+  --nav-height: 64px;
 
   --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
   --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -77,9 +95,9 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #000000;
-    --surface: #161617;
-    --text: #f5f5f7;
+    --bg: #101114;
+    --surface: #1a1b20;
+    --text: #f4f4f1;
     --text-2: #a1a1a6;
     --hairline: #38383a;
     --nav-bg: rgba(0, 0, 0, 0.72);
@@ -90,8 +108,9 @@
     --live-text: #4ade80;
     --bezel: #000000;
     --bezel-line: #48484a;
-    --tint: 16%;
-    --tint-base: #161617;
+    --tint: 18%;
+    --tint-base: #101114;
+    --hand-ink: #f45249;
   }
 }
 
@@ -106,7 +125,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--nav-height) + 24px);
+  scroll-padding-top: 24px;
 }
 
 body {
@@ -175,23 +194,23 @@ a { color: var(--accent); text-decoration: none; }
 /* ------------------------------------------------------------ Type */
 
 .display {
-  font-size: clamp(44px, 8.4vw, 80px);
-  font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -0.022em;
+  font-size: clamp(44px, 8.6vw, 104px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.045em;
 }
 
 .headline {
   font-size: clamp(30px, 5.2vw, 48px);
-  font-weight: 600;
+  font-weight: 800;
   line-height: 1.08;
-  letter-spacing: -0.018em;
+  letter-spacing: -0.035em;
 }
-.headline--small { font-size: clamp(24px, 3.4vw, 32px); line-height: 1.15; letter-spacing: -0.012em; }
+.headline--small { font-size: clamp(24px, 3.4vw, 32px); line-height: 1.15; letter-spacing: -0.03em; }
 
 .lead {
-  font-size: clamp(19px, 2.2vw, 24px);
-  line-height: 1.4;
+  font-size: clamp(19px, 2vw, 22px);
+  line-height: 1.5;
   color: var(--text-2);
   text-wrap: balance;
 }
@@ -200,13 +219,22 @@ a { color: var(--accent); text-decoration: none; }
 .phrase { display: inline-block; }
 
 .eyebrow {
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 700;
   color: var(--text-2);
 }
 
+/* The handwritten notes: a kicker above the headline, the hand-overs between the apps. */
+.hand {
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: clamp(24px, 2.6vw, 30px);
+  line-height: 1.15;
+  color: var(--hand-ink);
+}
+
 /* A link that leads on: "More about Semestra ›". */
-.more { display: inline-block; font-size: 17px; }
+.more { display: inline-block; font-size: 17px; font-weight: 700; }
 .more::after {
   content: "\203A";
   content: "\203A" / "";
@@ -219,74 +247,65 @@ a { color: var(--accent); text-decoration: none; }
 
 /* ------------------------------------------------------------ Navigation */
 
-.nav {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: var(--nav-bg);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid var(--nav-line);
-}
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .nav { background: var(--bg); }
-}
+/* A plain bar that scrolls away with the page: the brand, and one tinted pill per app. */
+.nav { background: var(--bg); }
 
 .nav-inner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  column-gap: 12px;
+  gap: 4px 16px;
   min-height: var(--nav-height);
   max-width: calc(var(--wrap) + 2 * var(--gutter));
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  padding: 10px var(--gutter);
 }
 
 .nav-brand {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  text-transform: lowercase;
   color: var(--text);
 }
 
-.nav-links { display: flex; margin-right: -10px; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 6px; }
 .nav-links a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding-inline: 10px;
-  font-size: 14px;
-  color: var(--text-2);
-  transition: color 0.2s var(--ease);
+  min-height: 36px;
+  padding-inline: 14px;
+  border-radius: 980px;
+  background: color-mix(in srgb, var(--accent) var(--tint), var(--tint-base));
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  transition: background-color 0.2s var(--ease);
 }
-.nav-links a[aria-current="page"] { color: var(--text); font-weight: 600; }
+.nav-links a[aria-current="page"] { background: var(--accent); color: var(--on-accent); }
 
-/* Phones: the same bar, set a little smaller so that the name and the apps share one line.
-   On the narrowest screens the apps move to a second line and the bar scrolls away with the page. */
 @media (max-width: 419px) {
-  .nav-brand { font-size: 16px; }
-  .nav-links { margin-right: -7px; }
-  .nav-links a { padding-inline: 7px; font-size: 13px; }
+  .nav-links { gap: 4px; }
+  .nav-links a { padding-inline: 11px; font-size: 14px; }
 }
-@media (max-width: 349px) {
-  .nav { position: static; }
-  .nav-links { margin-left: -7px; }
+@media (pointer: coarse) {
+  .nav-links a { min-height: 44px; }
 }
 
 /* ------------------------------------------------------------ Hero */
 
 .hero { text-align: center; }
 .hero .wrap { display: flex; flex-direction: column; align-items: center; }
-.hero .display { max-width: 12em; }
+.hero .display { max-width: 11em; }
 .hero .lead { max-width: 34em; margin-top: clamp(16px, 2.4vw, 24px); }
 .hero .eyebrow { margin-bottom: 12px; }
 
-.hero--home { padding-top: clamp(56px, 10vw, 128px); padding-bottom: clamp(48px, 7vw, 88px); }
+.hero--home { padding-top: clamp(40px, 7vw, 88px); padding-bottom: clamp(40px, 6vw, 72px); }
+.hero-hand { margin-bottom: clamp(12px, 2vw, 20px); }
 .hero--page { padding-top: clamp(56px, 9vw, 112px); padding-bottom: clamp(32px, 5vw, 56px); }
 
 .hero--app {
@@ -298,9 +317,9 @@ a { color: var(--accent); text-decoration: none; }
 .hero-line {
   margin-top: 8px;
   font-size: clamp(21px, 2.8vw, 28px);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.2;
-  letter-spacing: -0.008em;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 .hero-actions {
@@ -327,9 +346,23 @@ a { color: var(--accent); text-decoration: none; }
   background: var(--accent);
   color: var(--on-accent);
   font-size: 17px;
+  font-weight: 700;
   transition: transform 0.2s var(--ease-out), filter 0.2s var(--ease);
 }
+.button { min-height: 52px; padding: 0 28px; }
 .button::after { content: "\2197"; content: "\2197" / ""; margin-left: 0.35em; font-size: 0.86em; }
+/* A button that stays on this page carries no arrow; the quiet one is an outline. */
+.button--here::after { content: none; }
+.button--quiet {
+  background: transparent;
+  color: var(--text);
+  box-shadow: inset 0 0 0 1.5px var(--hairline);
+}
+
+/* Apple's "Download on the App Store" badge, as Apple supplies it: never redrawn or recoloured,
+   at least 40 px high, with a quarter of its height left clear around it. */
+.badge { display: inline-block; margin: 11px 0; border-radius: 8px; }
+.badge img { display: block; width: auto; height: 44px; }
 .button:active { transform: scale(0.97); }
 
 .chip {
@@ -341,7 +374,7 @@ a { color: var(--accent); text-decoration: none; }
   background: var(--chip-bg);
   color: var(--chip-text);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.3;
 }
 .chip--live { background: var(--live-bg); color: var(--live-text); }
@@ -351,6 +384,7 @@ a { color: var(--accent); text-decoration: none; }
 /* Square images from site.json, rounded here the way iOS rounds them. In dark mode the icon's
    dark version is shown, with a hairline so that its black square stands off the black page. */
 picture { display: contents; }
+picture source { display: none; }
 .icon {
   display: block;
   flex: none;
@@ -378,99 +412,108 @@ picture { display: contents; }
   .device-frame img { border-radius: 12.6cqw; }
 }
 
-/* ------------------------------------------------------------ Start page: the apps */
+/* ------------------------------------------------------------ Start page: the study day */
 
-.tiles { display: grid; gap: 16px; }
+/* The study day: four steps, one per app. Each has a time, a tinted card and, where the next app
+   takes over, a handwritten note. One column on a phone, two on a tablet, four on a desktop. */
+.day { display: grid; gap: 28px 20px; list-style: none; }
 
-.tile {
+.day-step { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+.day-when {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.day-when::before { content: ""; flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); }
+.day-when::after { content: ""; flex: 1; height: 2px; border-radius: 1px; background: color-mix(in srgb, var(--accent) 30%, transparent); }
+
+.day-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  overflow: hidden;
+  align-items: flex-start;
+  padding: 26px;
   border-radius: var(--radius);
   background: var(--surface);
   background: color-mix(in srgb, var(--accent) var(--tint), var(--tint-base));
-  text-align: center;
+  transition: transform 0.3s var(--ease-out);
 }
-.tile-text {
+.day-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; width: 100%; }
+.day-top .icon { width: 84px; box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 30%, transparent); }
+/* On a card the chip is the app's own: filled when the app is out, a white pill when it is not. */
+.day-card .chip { flex: none; min-height: 24px; padding: 2px 10px; background: var(--bg); color: var(--accent); font-size: 11.5px; white-space: nowrap; }
+.day-card .chip--live { background: var(--accent); color: var(--on-accent); }
+
+.day-verb {
+  margin-top: 20px;
+  font-size: clamp(26px, 2.6vw, 30px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+.day-text { margin-top: 12px; color: var(--text-2); }
+.day-links { margin-top: 8px; }
+.day-links .more { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); }
+/* The whole card leads to the app's page; the App Store badge stays its own target. */
+.day-link::before { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.day-card .badge { position: relative; margin-bottom: 0; }
+.day-card:has(.day-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+.day-card:has(.day-link:focus-visible) .day-link { outline: none; }
+
+.day-note { padding-inline: 8px; text-align: right; color: var(--accent); }
+
+@media (min-width: 640px) {
+  .day { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1040px) {
+  .day { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ------------------------------------------------------------ Start page: the two panels */
+
+/* Two tinted panels under the day: words on one side, a screenshot rising from the bottom edge. */
+.panels { display: grid; gap: 20px; }
+
+.panel {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding: clamp(40px, 6vw, 64px) 24px clamp(32px, 4vw, 44px);
+  overflow: hidden;
+  border-radius: 40px;
+  background: var(--surface);
+  background: color-mix(in srgb, var(--accent) var(--tint), var(--tint-base));
 }
-.tile-name {
-  margin-top: 20px;
-  font-size: clamp(32px, 4.6vw, 48px);
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.018em;
-}
-.tile-line {
-  margin-top: 6px;
-  margin-bottom: 16px;
-  max-width: 18em;
-  font-size: clamp(19px, 2vw, 21px);
-  line-height: 1.3;
-  color: var(--text-2);
-  text-wrap: balance;
-}
-.tile-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0 28px;
+.panel-text { padding: clamp(32px, 4vw, 48px) clamp(24px, 4vw, 48px) 8px; }
+.panel-text .eyebrow { color: var(--text); }
+.panel-title {
   margin-top: 12px;
+  font-size: clamp(28px, 3.4vw, 38px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
 }
-.tile-links .more { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); }
-/* The whole tile leads to the app's page; the App Store link stays its own target. */
-.tile-link::before { content: ""; position: absolute; inset: 0; }
-.tile-links .more--out { position: relative; }
-.tile:has(.tile-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
-.tile:has(.tile-link:focus-visible) .tile-link { outline: none; }
-
-.tile-visual {
+.panel-text p:last-child { margin-top: 14px; max-width: 30em; color: var(--text-2); }
+.panel-visual {
   display: flex;
   justify-content: center;
-  width: 100%;
-  max-height: 340px;
-  padding-inline: 24px;
+  max-height: 380px;
+  padding: 28px 24px 0;
   overflow: hidden;
 }
-.tile-visual .device { max-width: 260px; }
-.tile--plain { justify-content: center; }
-.tile--plain .tile-text { padding-bottom: clamp(40px, 6vw, 64px); }
+.panel-visual .device { max-width: 250px; }
 
-@media (min-width: 760px) {
-  .tiles { grid-template-columns: 1fr 1fr; gap: 20px; }
-  .tile--wide {
-    grid-column: 1 / -1;
-    flex-direction: row;
-    justify-content: center;
-    align-items: stretch;
-    gap: clamp(24px, 6vw, 96px);
-    padding-inline: 48px;
-    text-align: left;
-  }
-  .tile--wide .tile-text { align-items: flex-start; justify-content: center; padding-inline: 0; }
-  .tile--wide .tile-links { justify-content: flex-start; }
-  .tile--wide .tile-visual { width: auto; max-height: 480px; padding: 56px 0 0; align-self: flex-end; }
-  .tile--wide .device { width: 300px; max-width: 300px; }
+@media (min-width: 900px) {
+  .panels { grid-template-columns: 1fr 1fr; }
 }
-
-/* ------------------------------------------------------------ Panel (start page: the two apps together) */
-
-.together {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
+@media (min-width: 1100px) {
+  .panel { flex-direction: row; align-items: stretch; }
+  .panel-text { flex: 1; padding-bottom: clamp(32px, 4vw, 48px); padding-right: 8px; }
+  .panel-visual { flex: none; align-items: flex-end; max-height: 460px; padding: 48px 40px 0 16px; }
+  .panel-visual .device { width: 230px; }
 }
-.together-marks { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
-.together-marks .icon { width: 64px; }
-.together-plus { font-size: 28px; font-weight: 300; color: var(--text-2); }
-.together .headline { margin-top: 8px; font-size: clamp(26px, 5.2vw, 48px); }
-.together .lead { max-width: 34em; margin-top: 20px; }
 
 /* ------------------------------------------------------------ Features */
 
@@ -482,9 +525,9 @@ picture { display: contents; }
 }
 .feature-text h3, .feature-grid--large .feature h3 {
   font-size: clamp(24px, 3.4vw, 32px);
-  font-weight: 600;
+  font-weight: 800;
   line-height: 1.15;
-  letter-spacing: -0.012em;
+  letter-spacing: -0.03em;
 }
 .feature-text p, .feature-grid--large .feature p {
   margin-top: 12px;
@@ -520,7 +563,9 @@ picture { display: contents; }
   padding: 20px 0 28px;
   border-top: 1px solid var(--hairline);
 }
-.feature h3 { font-size: 21px; font-weight: 600; line-height: 1.2; letter-spacing: -0.006em; }
+.feature h3 { font-size: 21px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+/* On the start page each principle carries one app's colour as its top rule. */
+.feature--rule { border-top: 3px solid var(--accent); }
 .feature p { margin-top: 8px; color: var(--text-2); }
 .feature-grid--large .feature { padding: 28px 0 44px; }
 
@@ -575,15 +620,15 @@ picture { display: contents; }
 .release-meta p + p { margin-top: 8px; }
 .release-meta .release-version {
   font-size: 21px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.2;
   color: var(--text);
 }
 .release-title {
   font-size: clamp(24px, 3.4vw, 32px);
-  font-weight: 600;
+  font-weight: 800;
   line-height: 1.15;
-  letter-spacing: -0.012em;
+  letter-spacing: -0.03em;
 }
 .release-body .prose { margin-top: 16px; }
 
@@ -595,8 +640,8 @@ picture { display: contents; }
 
 .prose { max-width: var(--measure); }
 .prose > * + * { margin-top: 12px; }
-.prose h2, .prose h3, .prose h4 { margin-top: 36px; font-weight: 600; line-height: 1.25; }
-.prose h2, .prose h3 { font-size: 21px; letter-spacing: -0.006em; }
+.prose h2, .prose h3, .prose h4 { margin-top: 36px; font-weight: 700; line-height: 1.25; }
+.prose h2, .prose h3 { font-size: 21px; letter-spacing: -0.02em; }
 .prose h4 { font-size: 17px; }
 .prose ul, .prose ol { padding-left: 1.2em; }
 .prose li { color: var(--text-2); }
@@ -675,9 +720,9 @@ picture { display: contents; }
 .legal-title {
   margin-top: 8px;
   font-size: clamp(30px, 5.2vw, 48px);
-  font-weight: 600;
+  font-weight: 800;
   line-height: 1.1;
-  letter-spacing: -0.018em;
+  letter-spacing: -0.035em;
   -webkit-hyphens: auto;
   hyphens: auto;
 }
@@ -702,10 +747,21 @@ picture { display: contents; }
   color: var(--text-2);
 }
 .footer-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 32px 24px; }
-.footer-title { font-size: 12px; font-weight: 600; color: var(--text); }
+.footer-title { font-size: 12px; font-weight: 700; color: var(--text); }
 .footer ul { margin-top: 8px; list-style: none; }
 .footer li a { display: inline-flex; align-items: center; min-height: 32px; color: var(--text-2); }
-.footer-note { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--hairline); font-size: 12px; }
+.footer-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--hairline);
+  font-size: 12px;
+}
+.footer-note .hand { font-size: 24px; color: var(--text); }
 
 /* Fingers get 44 px. */
 @media (pointer: coarse) {
@@ -716,7 +772,8 @@ picture { display: contents; }
 /* ------------------------------------------------------------ Pointer */
 
 @media (hover: hover) {
-  .nav-links a:hover, .nav-brand:hover { color: var(--text); }
+  .nav-links a:hover { background: color-mix(in srgb, var(--accent) calc(var(--tint) * 2), var(--tint-base)); }
+  .nav-links a[aria-current="page"]:hover { background: var(--accent); }
   .more:hover::after { transform: translateX(3px); }
   .more--out:hover::after { transform: translate(2px, -2px); }
   .more--down:hover::after { transform: translateY(3px); }
@@ -724,8 +781,10 @@ picture { display: contents; }
   .footer li a:hover { color: var(--text); }
   .button:hover { filter: brightness(1.12); }
   .lang-switch a:hover { background: color-mix(in srgb, var(--text) 12%, var(--surface)); }
-  .tile:hover { transform: scale(1.012); }
-  .tile:hover .tile-link { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  .button--quiet:hover { filter: none; box-shadow: inset 0 0 0 1.5px var(--text); }
+  .day-card:hover { transform: translateY(-4px); }
+  .day-card:hover .day-link { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  .badge:hover { opacity: 0.85; }
   .update:hover .update-title { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
   .facts a:hover, .prose a:hover, .lead a:hover, .legal-dl a:hover, .legal-address a:hover { text-decoration-color: currentColor; }
 }
@@ -737,17 +796,19 @@ picture { display: contents; }
 .feature-grid > :nth-child(2) { transition-delay: 0.07s; }
 .feature-grid > :nth-child(3) { transition-delay: 0.14s; }
 .feature-grid > :nth-child(4) { transition-delay: 0.21s; }
+.day > :nth-child(2) { transition-delay: 0.07s; }
+.day > :nth-child(3) { transition-delay: 0.14s; }
+.day > :nth-child(4) { transition-delay: 0.21s; }
 
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
-  .nav { view-transition-name: nav; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.3s; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
   [data-reveal].pre { opacity: 1; transform: none; }
-  .tile:hover { transform: none; }
+  .day-card:hover { transform: none; }
 }
 
 @media print {

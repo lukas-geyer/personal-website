@@ -14,6 +14,11 @@
     { "pattern": "flyingcolours.app", "custom_domain": true },
     { "pattern": "www.flyingcolours.app", "custom_domain": true },
     { "pattern": "flyingcolors.app", "custom_domain": true },
-    { "pattern": "www.flyingcolors.app", "custom_domain": true }
+    { "pattern": "www.flyingcolors.app", "custom_domain": true },
+    // The old address: every page forwards to the same page at the new one. These two only take
+    // effect while the DNS records of lukasgeyer.com and www are set to "Proxied" at Cloudflare.
+    // Muninn's subdomains are not matched.
+    { "pattern": "lukasgeyer.com/*", "zone_name": "lukasgeyer.com" },
+    { "pattern": "www.lukasgeyer.com/*", "zone_name": "lukasgeyer.com" }
   ]
 }

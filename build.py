@@ -273,15 +273,17 @@ def accent_css(site: dict) -> str:
 
 
 def favicon_svg(site: dict) -> str:
-    """A neutral mark for the site: one dot per app, in the apps' accent colours."""
-    places = ((10.2, 10.2), (21.8, 10.2), (10.2, 21.8), (21.8, 21.8))
-    dots = "".join(
-        f'<circle cx="{x}" cy="{y}" r="3.7" fill="{site[key]["accent"]["dark"]}"/>'
-        for (x, y), key in zip(places, APP_KEYS)
+    """The site's mark, "Arcs" (chosen by Lukas, 8 Dec 2026): the four apps' colours as arcs on the
+    dark ground. assets/favicon-32.png and assets/apple-touch-icon.png are pictures of the same
+    drawing; make them again if the colours change."""
+    arcs = "".join(
+        f'<circle cx="6" cy="58" r="{r}" fill="{site[key]["accent"]["dark"]}"/>'
+        for r, key in zip((54, 42, 30, 18), APP_KEYS)
     )
     return (
-        '<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">'
-        f'<rect width="32" height="32" rx="7.2" fill="#1d1d1f"/>{dots}</svg>\n'
+        '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
+        '<defs><clipPath id="r"><rect width="64" height="64" rx="15"/></clipPath></defs>'
+        f'<g clip-path="url(#r)"><rect width="64" height="64" fill="#17181C"/>{arcs}</g></svg>\n'
     )
 
 
@@ -355,6 +357,8 @@ def page_layout(
   <title>{title_attr}</title>
   {chr(10).join('  ' + tag for tag in head_meta).strip()}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/styles.css{asset_version}" />
   <script src="/site.js{asset_version}" defer></script>
@@ -552,48 +556,96 @@ def changelog_section(updates: list[dict]) -> str:
 
 
 def app_page(site: dict, key: str, updates: list[dict]) -> str:
-    """One product page: the hero, what the app does, the facts, then the changelog."""
+    """One app's page in the "Study day" look: a tinted panel with the app's step in the day, its
+    features as numbered cards, its place among the four steps, then the facts. No changelog
+    (Lukas, 8 Dec 2026): one quiet line gives the version and month from the newest entry in
+    content/<app>/."""
     app = site[key]
     name = html.escape(app["name"])
     support = html.escape(app.get("support_email", site["email"]).strip())
-    status = chip(app.get("status", ""))
-    # No changelog on the page (Lukas, 8 Dec 2026): one quiet line says which version is current
-    # and when the app was last updated, taken from the newest entry in content/<app>/.
-    note = ""
+    day = app.get("day") or {}
+    step = APP_KEYS.index(key) + 1
+    live = bool(app.get("app_store_url"))
+
+    version = ""
     if updates:
         newest = updates[0]
         when = newest["date"].strftime("%B %Y")
-        if app.get("app_store_url"):
-            note = f'<p class="hero-version">Version {html.escape(newest["version"])} · updated {when}</p>'
-        else:
-            note = f'<p class="hero-version">Last updated {when}</p>'
-    if app.get("app_store_url"):
-        actions = (
-            f'<a class="button" {link_attrs(app["app_store_url"])}>View on the App Store</a>'
-        )
+        text = f'Version {html.escape(newest["version"])} · updated {when}' if live else f"Last updated {when}"
+        version = f'<p class="hero-version">{text}</p>'
+
+    # An app that is out shows Apple's badge; one that is not shows its status and a small note.
+    if live:
+        actions = store_badge(app)
+        visual = f'<div class="app-hero-visual">{device(app["tile_shot"], lazy=False)}</div>' if app.get("tile_shot") else ""
     else:
-        # Not on the App Store: the status takes the place of a button.
-        actions = status
+        actions = chip(app.get("status", ""))
+        visual = (
+            '<div class="app-hero-visual app-hero-visual--note"><div class="app-note">'
+            '<p class="hand">still in the works</p>'
+            "<p>Not on the App Store yet. It is being built right now.</p></div></div>"
+        )
+
+    features = app.get("features", [])
+    cards = "".join(
+        f'<li class="card" data-reveal><span class="hand card-no" aria-hidden="true">{n}.</span>'
+        f"<h3>{html.escape(f['title'])}</h3><p>{html.escape(f['text'])}</p></li>"
+        for n, f in enumerate(features, 1)
+    )
+    columns = 2 if len(features) == 4 else 3
+
+    steps = []
+    for other in APP_KEYS:
+        o = site[other]
+        od = o.get("day") or {}
+        inner = (
+            f'<span class="place-when">{html.escape(od.get("when", ""))}</span>'
+            f'<span class="place-verb">{html.escape(od.get("verb", ""))}</span>'
+        )
+        if other == key:
+            steps.append(
+                f'<li class="place-step is-here app-{other}"><div class="place-card" aria-current="step">{inner}'
+                f'<span class="place-app">{html.escape(o["name"])} · you are here</span></div></li>'
+            )
+        else:
+            steps.append(
+                f'<li class="place-step app-{other}"><a class="place-card" href="/{other}/">{inner}'
+                f'<span class="place-app">{html.escape(o["name"])} ›</span></a></li>'
+            )
+    hands_on = f'<p class="hand place-next">&#8627; {html.escape(day["next"])}</p>' if day.get("next") else ""
+
     return f"""
-    <section class="hero hero--app">
-      <div class="wrap">
-        {app_icon(key, app, 112, transition=True)}
-        <h1 class="display">{name}</h1>
-        <p class="hero-line">{html.escape(app['subtitle'])}</p>
-        <p class="lead">{html.escape(app['summary'])}</p>
-        <div class="hero-actions">{actions}</div>
-        {note}
+    <section class="app-hero-wrap wrap">
+      <div class="app-hero">
+        <div class="app-hero-text">
+          <p class="app-when">{html.escape(day.get('when', ''))} · step {step} of your study day</p>
+          {app_icon(key, app, 96, transition=True)}
+          <h1 class="display app-name">{name}</h1>
+          <p class="hero-line">{html.escape(app['subtitle'])}</p>
+          <p class="lead">{html.escape(app['summary'])}</p>
+          <div class="app-actions">{actions}</div>
+          {version}
+        </div>
+        {visual}
       </div>
     </section>
 
-    <section class="section section--first wrap" aria-labelledby="features-title">
+    <section class="section wrap" aria-labelledby="features-title">
+      <p class="hand section-hand" data-reveal>the short version</p>
       <h2 class="headline" id="features-title" data-reveal>{html.escape(app['features_title'])}</h2>
-      {feature_sections(app)}
+      <ol class="cards cards--{columns}">{cards}</ol>
+    </section>
+
+    <section class="section wrap" aria-labelledby="place-title">
+      <p class="hand section-hand" data-reveal>where it fits</p>
+      <h2 class="headline" id="place-title" data-reveal>Its place in your study day</h2>
+      <ol class="place" data-reveal>{''.join(steps)}</ol>
+      {hands_on}
     </section>
 
     <section class="section wrap" aria-labelledby="facts-title">
       <h2 class="sr-only" id="facts-title">{name} at a Glance</h2>
-      <dl class="facts" data-reveal>
+      <dl class="facts facts--rule" data-reveal>
         <div><dt>Runs on</dt><dd>{html.escape(app['platforms'])}</dd></div>
         <div><dt>Price</dt><dd>{html.escape(app['pricing'])}</dd></div>
         <div><dt>Privacy</dt><dd>No account, no ads, no tracking. <a href="{PRIVACY_PATHS[key]}">Privacy Policy</a></dd></div>
@@ -602,8 +654,6 @@ def app_page(site: dict, key: str, updates: list[dict]) -> str:
     </section>
     """
 
-
-# ---------------------------------------------------------------- About and 404
 
 def about_page(site: dict) -> str:
     sem = site["semestra"]

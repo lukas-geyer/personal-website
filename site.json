@@ -11,13 +11,14 @@
   "links": [],
   "semestra": {
     "name": "Semestra",
-    "subtitle": "Study Planner for iPhone & iPad",
+    "subtitle": "Study planner for iPhone & iPad",
     "summary": "Semestra turns your university timetable into a study plan: it finds the free time between your lectures, spreads the study time for each exam until exam day, and adjusts by itself when something moves.",
     "day": {
       "when": "Sunday evening",
       "verb": "Plan the week",
       "text": "Semestra finds the free time between your lectures and spreads the study time for each exam until exam day.",
-      "note": "hands today’s block to…"
+      "note": "hands today’s block to…",
+      "next": "hands today’s block to Paradeiser"
     },
     "app_store_url": "https://apps.apple.com/app/id6823776092",
     "support_email": "hallo@semestra.at",
@@ -34,7 +35,7 @@
       "file": "semestra-01-plan.jpg",
       "alt": "Semestra's plan: study blocks placed between lectures"
     },
-    "features_title": "What Semestra Does",
+    "features_title": "What Semestra does",
     "features": [
       {
         "title": "Timetable in, plan out",
@@ -80,7 +81,7 @@
   },
   "paradeiser": {
     "name": "Paradeiser",
-    "subtitle": "Interval Focus Timer for iPhone & iPad",
+    "subtitle": "Interval focus timer for iPhone & iPad",
     "status": "On the App Store · v1.0",
     "app_store_url": "https://apps.apple.com/app/id6838375504",
     "summary": "Paradeiser is a calm interval timer for focused study and work: set your focus blocks and breaks, follow along on the Lock Screen, and grow a tomato for every round you finish.",
@@ -88,7 +89,8 @@
       "when": "Monday, 9:00",
       "verb": "Sit down and focus",
       "text": "Paradeiser times the block in intervals with real breaks. What you study there counts as studied in your plan.",
-      "note": "then open the script in…"
+      "note": "then open the script in…",
+      "next": "then you open the script in Huginn"
     },
     "support_email": "hello@flyingcolours.app",
     "platforms": "iPhone · iPad",
@@ -103,7 +105,7 @@
       "file": "paradeiser-01-timer.jpg",
       "alt": "Paradeiser's timer with a focus interval under way"
     },
-    "features_title": "What Paradeiser Does",
+    "features_title": "What Paradeiser does",
     "features": [
       {
         "title": "Your own intervals",
@@ -151,14 +153,15 @@
   },
   "huginn": {
     "name": "Huginn",
-    "subtitle": "A Calm Reader for Lecture Notes and Scripts",
-    "status": "In Development · iPhone, iPad & Mac",
+    "subtitle": "A calm reader for lecture notes and scripts",
+    "status": "In development · iPhone, iPad & Mac",
     "summary": "A PDF reader made for studying: keep each course's scripts together in a project, highlight and write on the pages, and see how much you read each day.",
     "day": {
       "when": "Monday, 9:05",
       "verb": "Read the script",
       "text": "Huginn keeps each course's scripts together. Highlight and write on the pages as you read.",
-      "note": "and to make it stick…"
+      "note": "and to make it stick…",
+      "next": "and Muninn makes it stick"
     },
     "support_email": "hello@flyingcolours.app",
     "platforms": "iPhone · iPad · Mac",
@@ -169,7 +172,7 @@
     },
     "icon": "huginn-icon.png",
     "icon_dark": "huginn-icon-dark.png",
-    "features_title": "What Huginn Does So Far",
+    "features_title": "What Huginn does so far",
     "features": [
       {
         "title": "Projects for your courses",
@@ -195,14 +198,15 @@
   },
   "muninn": {
     "name": "Muninn",
-    "subtitle": "Spaced-Repetition Flashcards Built on Rust & FSRS-7",
-    "status": "In Development · Phase 2 (iPhone & Mac)",
+    "subtitle": "Spaced-repetition flashcards built on Rust & FSRS-7",
+    "status": "In development · Phase 2 (iPhone & Mac)",
     "summary": "A spaced-repetition flashcard app as capable as Anki without being a clone of it: one shared Rust core with an FSRS-7 scheduler and lossless Anki deck import, wrapped in fast native apps starting with iOS and macOS.",
     "day": {
       "when": "Every day after",
       "verb": "Remember it",
       "text": "Muninn will bring each flashcard back just before you would forget it.",
-      "note": ""
+      "note": "",
+      "next": "and on Sunday, Semestra plans the next week"
     },
     "support_email": "hello@flyingcolours.app",
     "platforms": "iOS · macOS first · Android and desktop planned",
@@ -213,7 +217,7 @@
     },
     "icon": "muninn-icon.png",
     "icon_dark": "muninn-icon-dark.png",
-    "features_title": "The Plan for Muninn",
+    "features_title": "The plan for Muninn",
     "features": [
       {
         "title": "One shared core",

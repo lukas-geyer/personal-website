@@ -410,7 +410,9 @@ def day_step(site: dict, key: str) -> str:
             raise SystemExit(f'site.json: {key} needs "day": {{"when", "verb", "text"}} for the start page')
     name = html.escape(app["name"])
     live = is_live(app.get("status", ""))
-    status = chip("On the App Store" if live else "In development")
+    # An app that is out shows Apple's badge, which already says where it is; only an app that
+    # is not out yet gets a status chip (Lukas, 8 Dec 2026).
+    status = "" if live else chip("In development")
     badge = store_badge(app) if app.get("app_store_url") else ""
     note = f'<p class="day-note hand">&#8627; {html.escape(day["note"])}</p>' if day.get("note") else ""
     return f"""<li class="day-step app-{key}" data-reveal>
@@ -567,7 +569,7 @@ def app_page(site: dict, key: str, updates: list[dict]) -> str:
             f'<a class="button" {link_attrs(app["app_store_url"])}>View on the App Store</a>'
             f'<a class="more more--down" href="#changelog">Changelog</a>'
         )
-        note = f'<p class="hero-status">{status}</p>'
+        note = ""  # the App Store button already says it (Lukas, 8 Dec 2026)
     else:
         # Not on the App Store: the status takes the place of a button.
         actions = f'{status}<a class="more more--down" href="#changelog">Changelog</a>'
